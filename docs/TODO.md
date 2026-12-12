@@ -2,7 +2,7 @@
 
 Làm tuần tự. Mỗi task là một lát nhỏ chạy được. Làm phần giả lập trước, nối AI thật sau, để không tốn lượt miễn phí khi còn đang dựng khung.
 
-- [ ] 1. Khung trang: trang chủ, danh sách chương 1 (5 bài + boss) với thanh tiến độ. Dữ liệu bài học đặt trong một file riêng, nội dung tạm là chữ giữ chỗ.
+- [x] 1. Khung trang: trang chủ, danh sách chương 1 (5 bài + boss) với thanh tiến độ. Dữ liệu bài học đặt trong một file riêng, nội dung tạm là chữ giữ chỗ.
 - [ ] 2. Cảnh nhà hàng tương tác (một hình đơn giản): bấm vào từng khu thì hiện tên thuật ngữ và một câu giải thích.
 - [ ] 3. Bài 1 (Frontend và Backend) hoàn chỉnh: nội dung, cảnh nhà hàng, nút "đã hiểu" lưu tiến độ trong trình duyệt.
 - [ ] 4. Khung chat AI với câu trả lời giả lập (chưa gọi AI thật).
