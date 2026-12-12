@@ -1,59 +1,33 @@
-# PRD – Trang học vibecode thực dụng
+# PRD — Khóa học Vibecode cho người chưa biết gì (v0.1)
 
-> Bản nháp, tổng hợp từ các câu trả lời của bạn. Chỗ nào chưa đúng ý thì sửa trực tiếp.
+## 1. Dự án làm gì, cho ai
+Một website học vibecode cho người chưa biết gì về code. Mỗi bài có một cảnh **nhà hàng tương tác** để nhìn và bấm vào (hình dung thuật ngữ), rồi một phần **thực hành với khung chat AI** và AI chấm đạt/không đạt. Bản đầu dành cho chính tôi và vài người bạn thử.
 
-## 1. Ý tưởng trong một câu
-Một trang web dạy vibecode cho người chưa biết gì về code, học bằng cách làm giống boot.dev, nhưng mục tiêu là thực dụng: học viên biết dùng AI để tự biến ý tưởng thành công cụ, theo quy trình làm việc cụ thể (xem mục 9).
+## 2. Vấn đề nó giải quyết
+Đọc chữ về thuật ngữ vibecode (frontend, backend, repo, terminal...) khó hình dung. Cần thứ nhìn thấy, bấm được và làm thử ngay.
 
-## 2. Vấn đề cần giải quyết
-Người mới muốn tự làm công cụ bằng AI nhưng không biết bắt đầu từ đâu, không có quy trình, nên dễ giao việc quá lớn, để AI làm lan man và mất kiểm soát khi code hỏng.
+## 3. Dữ liệu của app
+- **Bài học:** mã bài, chương, tiêu đề, thuật ngữ chính, nội dung giải thích, khu vực nhà hàng được tô sáng, đề thực hành, tiêu chí chấm.
+- **Tiến độ (lưu trong trình duyệt, không đăng nhập):** bài nào đã hoàn thành, boss đã đạt chưa.
+- **Lịch sử chat:** v1 không lưu, mỗi bài chat bắt đầu mới.
 
-## 3. Người dùng
-- Bản đầu: chính bạn và vài người bạn dùng thử.
-- Đối tượng học: người chưa biết gì về code.
+## 4. Bản v1 PHẢI có
+- Chương 1 gồm 5 bài: (1) Frontend và Backend, (2) Terminal và Localhost, (3) Repo và GitHub, (4) Bug, (5) Thực hành tổng hợp; cộng 1 boss cuối chương.
+- Cảnh nhà hàng tương tác: bấm vào từng khu thì hiện thuật ngữ tương ứng (gợi ý ban đầu: phòng khách = frontend, bếp = backend, kho = database, phiếu gọi món = API, sổ công thức = repo; cần đối chiếu với cách bài viết gốc ví von).
+- Khung chat AI để thực hành, AI chấm đạt/không đạt kèm phản hồi.
+- Lộ trình bài học với thanh tiến độ.
+- Lưu tiến độ trong trình duyệt.
 
-## 4. Tính năng bắt buộc (bản đầu tiên)
-- Lộ trình bài học và thanh tiến độ.
-- Trang bài học: nội dung ngắn kèm khung chat AI ngay trong trang. Học viên ra lệnh và thấy kết quả tại chỗ.
-- AI chấm kết quả theo tiêu chí của từng bài và góp ý.
-- Bài thử thách cuối chương (boss).
-- Lưu tiến độ ngay trên trình duyệt, không cần đăng nhập.
-- Khóa đầu tiên: học viên tự làm ra một công cụ nhỏ dùng được (ví dụ theo dõi chi tiêu hoặc danh sách việc).
+## 5. Để sau (chưa làm ở v1)
+- Các chương sau (API, MCP, skill, agent, plan mode, /grill-me, PRD...).
+- Tài khoản đăng nhập, lưu tiến độ giữa các thiết bị.
+- XP, level, chuỗi ngày học.
+- Lưu lịch sử chat.
 
-## 5. Tính năng để sau
-- Điểm kinh nghiệm (XP) và cấp độ.
-- Chuỗi ngày học liên tiếp (streak).
-- Đăng nhập bằng email, đồng bộ tiến độ giữa nhiều máy.
-- Mở công khai cho nhiều người, thanh toán.
+## 6. Xong v1 khi
+Một người bạn chưa biết gì mở trang, học hết chương 1, qua được boss, và nói được 5 thuật ngữ bằng lời của mình.
 
-## 6. Việc KHÔNG làm (ở bản đầu)
-- Không có tài khoản người dùng.
-- Không có thanh toán.
-- Không làm nhiều khóa học cùng lúc, chỉ một khóa đầu.
-
-## 7. Thế nào là "xong"?
-Một người bạn chưa biết code vào trang, học hết khóa đầu, qua bài boss, và có trong tay một công cụ nhỏ chạy được. Tải lại trang thì tiến độ vẫn còn.
-
-## 8. Công nghệ dự kiến (đề xuất, chưa chốt)
-Một trang web đơn giản kèm một máy chủ nhỏ để gọi AI. Nhờ AI đề xuất cách đơn giản nhất khi bắt đầu làm.
-
-## 9. Quy trình làm việc mà trang dạy
-1. Mỗi dự án một thư mục, một repo trên GitHub.
-2. Làm rõ ý tưởng bằng cách để AI phỏng vấn, chốt thành `docs/PRD.md`.
-3. Viết `CLAUDE.md` để AI nắm luật chơi của dự án.
-4. Chia việc thành danh sách trong `docs/TODO.md`, mỗi việc một checkbox, mỗi lần chỉ giao AI một việc.
-5. Với từng việc: Plan → làm trên branch → test trên localhost → commit → merge.
-6. Xong việc thì tick vào TODO, rồi mở chat mới cho việc tiếp theo.
-7. Định kỳ bảo AI cập nhật `README.md` và `CLAUDE.md`.
-
-## 10. Lưu ý kỹ thuật và rủi ro
-- Khóa API của AI phải nằm ở phía máy chủ, không để trong code chạy trên trình duyệt.
-- Mỗi lượt chat tốn chi phí, nên đặt giới hạn số lượt mỗi người.
-- Mỗi bài cần tiêu chí chấm cụ thể để AI chấm ổn định.
-- AI chấm có thể sai, cần nút báo "chấm chưa đúng" hoặc cho thử lại.
-- Đổi máy hoặc xóa dữ liệu trình duyệt sẽ mất tiến độ.
-
-## 11. Câu hỏi còn mở
-- Trang viết bằng tiếng Việt hoàn toàn? một vài thuật ngữ nên dùng tiếng anh thì giữ 
-- Khóa đầu có bao nhiêu bài và mỗi bài dạy gì? hãy giúp người đọc hình dung ra các công cụ có chức năng và nhiệm vụ gì trong bức tranh tổng thể
-- Dùng công cụ AI nào, và triển khai (hosting) ở đâu? tôi cũng không biết, tôi không có kinh nghiệm mà, bạn gợi ý luôn đi dựa theo tiêu chí của tôi
+## 7. Câu hỏi mở (cần chốt trước khi nối AI thật)
+- **Cách gọi AI cho khung chat và chấm bài:** cần dùng một dịch vụ AI miễn phí. Khóa API đặt thẳng trong trang web thì lộ ra; cần một cách an toàn (ví dụ qua một lớp trung gian miễn phí). Hạn mức miễn phí cần kiểm tra lại trước khi chọn.
+- **Nội dung thật của từng bài:** viết bằng lời mới dựa trên chủ đề trong bài viết gốc, đối chiếu khi cần.
+- **Boss cuối chương 1:** gợi ý là học viên nhờ AI tạo trang web một nút bấm, chạy trên localhost rồi dán kết quả cho AI chấm.

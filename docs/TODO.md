@@ -1,23 +1,16 @@
 # TODO
 
-> Mỗi dòng là MỘT việc nhỏ, giao cho AI từng việc một.
-> Xong việc nào thì đổi `[ ]` thành `[x]`, rồi mở chat mới cho việc tiếp theo.
+Làm tuần tự. Mỗi task là một lát nhỏ chạy được. Làm phần giả lập trước, nối AI thật sau, để không tốn lượt miễn phí khi còn đang dựng khung.
 
-## Đang làm
-- [ ] 1. Dựng một trang web trống có tiêu đề, chạy được trên localhost
+- [ ] 1. Khung trang: trang chủ, danh sách chương 1 (5 bài + boss) với thanh tiến độ. Dữ liệu bài học đặt trong một file riêng, nội dung tạm là chữ giữ chỗ.
+- [ ] 2. Cảnh nhà hàng tương tác (một hình đơn giản): bấm vào từng khu thì hiện tên thuật ngữ và một câu giải thích.
+- [ ] 3. Bài 1 (Frontend và Backend) hoàn chỉnh: nội dung, cảnh nhà hàng, nút "đã hiểu" lưu tiến độ trong trình duyệt.
+- [ ] 4. Khung chat AI với câu trả lời giả lập (chưa gọi AI thật).
+- [ ] 5. Chốt cách gọi AI miễn phí an toàn (xem PRD mục 7), rồi nối AI thật vào khung chat.
+- [ ] 6. AI chấm bài thực hành của bài 1 (tiêu chí đạt/không đạt, phản hồi ngắn).
+- [ ] 7. Bài 2, 3, 4, 5 (mỗi bài một task riêng).
+- [ ] 8. Boss cuối chương 1.
+- [ ] 9. Cho bạn bè thử, ghi phản hồi, sửa.
 
-## Sắp tới
-- [ ] 2. Làm trang lộ trình hiển thị danh sách bài (dùng dữ liệu mẫu)
-- [ ] 3. Thêm thanh tiến độ và lưu bài đã xong trên trình duyệt
-- [ ] 4. Làm trang bài học: nội dung ngắn và khung chat (chưa nối AI, trả lời giả)
-- [ ] 5. Làm máy chủ nhỏ nối với AI, khóa API để trong biến môi trường
-- [ ] 6. Đặt giới hạn số lượt chat mỗi người
-- [ ] 7. AI chấm bài theo tiêu chí và góp ý, có nút báo chấm sai
-- [ ] 8. Làm bài boss cuối chương
-- [ ] 9. Viết nội dung khóa đầu (các bài và tiêu chí chấm)
-- [ ] 10. Cho bạn bè dùng thử và ghi lại góp ý
-- [ ] 11. Cập nhật README.md và CLAUDE.md theo những gì đã thay đổi
-
-## Đã xong
-- [x] Tạo bộ khung dự án (README, CLAUDE.md, PRD, TODO)
-- [x] Viết bản nháp PRD
+## Bài học tới giờ
+(Ghi ngắn bài học đáng đưa vào AGENTS.md.)
