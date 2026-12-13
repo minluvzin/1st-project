@@ -16,6 +16,14 @@ const COURSE_DATA = {
         title: "Frontend và Backend",
         type: "lesson",
         description: "Giao diện người dùng nhìn thấy và hệ thống xử lý phía sau.",
+        // Bài tập: [tình huống, đáp án đúng, giải thích]
+        quiz: [
+          ["Nút “Mua” quá nhỏ, cần làm to hơn","Frontend","Kích thước nút là thứ bạn nhìn thấy."],
+          ["Nhập sai mật khẩu thì không cho vào","Backend","Máy chủ kiểm tra mật khẩu."],
+          ["Đổi màu nền trang web","Frontend","Màu sắc thuộc phần hiển thị."],
+          ["Đưa đơn hàng từ điện thoại của khách đến quán","API","API là đường chuyển yêu cầu giữa hai bên."],
+          ["Lưu đơn hàng để ngày mai xem lại","Backend","Lưu dữ liệu là việc phía sau."]
+        ],
         content: `
 <p>Đi ăn phở, bạn ngồi ở sảnh, gọi món, rồi chờ. Bạn không cần vào bếp. Trang web cũng chia như vậy.</p>
 <h2>Xem một lần gọi món</h2><p>Bấm “Bước tiếp” và để ý khu nào sáng lên. Bạn cũng có thể bấm vào bàn, phiếu và quầy bếp.</p>

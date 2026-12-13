@@ -57,6 +57,7 @@ function showContent(lesson, box) {
   box.className = "bai-content";
   box.innerHTML = lesson.content + '<button id="done">Đã hiểu</button><p id="note" aria-live="polite"></p>';
   renderLessonScene(box.querySelector("#scene"));
+  if (lesson.quiz) renderQuiz(lesson.quiz, box.querySelector("#done"));
 
   const btn = box.querySelector("#done");
   const read = () => {
@@ -82,4 +83,41 @@ function showContent(lesson, box) {
       box.querySelector("#note").textContent = "Trình duyệt đang chặn lưu dữ liệu nên chưa lưu được tiến độ.";
     }
   });
+}
+
+// Bài tập nhỏ: chọn Frontend, API hay Backend. Không lưu điểm.
+function renderQuiz(questions, before) {
+  const make = (tag, text, className) => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    if (className) el.className = className;
+    return el;
+  };
+  const score = make("p", "");
+  score.setAttribute("aria-live", "polite");
+  const correct = new Set();
+  before.before(make("h2", "Bài tập nhỏ: việc này thuộc phần nào?"));
+
+  questions.forEach(([question, answer, why], index) => {
+    const card = make("div", "", "quiz-card");
+    const row = make("div", "", "quiz-options");
+    const result = make("p", "");
+    result.setAttribute("aria-live", "polite");
+    ["Frontend", "API", "Backend"].forEach((choice) => {
+      const button = make("button", choice);
+      button.addEventListener("click", () => {
+        row.querySelectorAll("button").forEach((b) => (b.className = ""));
+        const right = choice === answer;
+        button.className = right ? "right" : "wrong";
+        if (right) correct.add(index);
+        else correct.delete(index);
+        result.textContent = right ? "✓ Đúng. " + why : "✗ Chưa đúng, bạn thử lại nhé.";
+        score.textContent = `Đã đúng ${correct.size}/${questions.length} câu.`;
+      });
+      row.append(button);
+    });
+    card.append(make("p", `${index + 1}. ${question}`), row, result);
+    before.before(card);
+  });
+  before.before(score);
 }

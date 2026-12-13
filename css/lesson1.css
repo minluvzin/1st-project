@@ -44,3 +44,9 @@
 #done{min-height:48px;width:100%;margin:18px 0;border:0;border-radius:12px;background:var(--primary);color:#fff;font:600 1rem var(--font-sans);cursor:pointer}
 #done:disabled{background:#15803d;cursor:default}
 @media(min-width:760px){#scene .info{position:static}}
+
+.quiz-card{border:1px solid var(--border-color);border-radius:12px;padding:12px;margin-bottom:10px}
+.quiz-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.quiz-options button{min-height:44px;border:2px solid var(--border-color);border-radius:8px;background:var(--bg-card);color:var(--text-main);font:600 .95rem var(--font-sans);cursor:pointer}
+.quiz-options button.right{border-color:#16a34a}
+.quiz-options button.wrong{border-color:#dc2626}
