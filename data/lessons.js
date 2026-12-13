@@ -16,7 +16,19 @@ const COURSE_DATA = {
         title: "Frontend và Backend",
         type: "lesson",
         description: "Giao diện người dùng nhìn thấy và hệ thống xử lý phía sau.",
-        placeholder: "Nội dung bài học 'Frontend và Backend' đang được biên soạn..."
+        content: `
+<p>Đi ăn phở, bạn ngồi ở sảnh, gọi món, rồi chờ. Bạn không cần vào bếp. Trang web cũng chia như vậy.</p>
+<h2>Xem một lần gọi món</h2><p>Bấm “Bước tiếp” và để ý khu nào sáng lên. Bạn cũng có thể bấm vào bàn, phiếu và quầy bếp.</p>
+<div id="scene"></div>
+<h2>Ba từ cần nhớ</h2>
+<ul><li><b>Frontend</b> (sảnh): phần bạn nhìn thấy và bấm được, như chữ, nút, ô nhập.</li>
+<li><b>Backend</b> (bếp): phần chạy phía sau, nhận yêu cầu, xử lý, lưu dữ liệu.</li>
+<li><b>API</b> (cửa gọi món): đường để hai bên gửi yêu cầu và trả kết quả.</li></ul>
+<h2>Ví dụ: đăng nhập</h2>
+<p>Ô mật khẩu và nút “Đăng nhập” là Frontend. Kiểm tra mật khẩu đúng hay sai là Backend. Mật khẩu đi và câu trả lời về qua API.</p>
+<h2>Dùng khi giao việc cho AI</h2>
+<p>Nói rõ lỗi nằm ở đâu: “nút bị lệch trên điện thoại” là việc của Frontend. “Đúng mật khẩu mà vẫn bị từ chối” thì nhờ AI kiểm tra Backend.</p>
+`
       },
       {
         id: "bai-2",

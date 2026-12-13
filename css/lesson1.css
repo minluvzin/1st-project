@@ -1,0 +1,46 @@
+/* Cảnh nhà hàng của Bài 1 */
+#scene{font:19px/1.15 VT323,monospace;background:#1a1c2c;color:#1a1c2c;padding:8px}
+#scene button{font:inherit;color:#1a1c2c;cursor:pointer;background:#fff8ec;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:4px 8px;min-height:40px}
+#scene button:focus-visible{outline:3px solid #2563eb}
+#scene button:disabled{opacity:.5;cursor:default}
+#scene img{image-rendering:pixelated;display:block;margin:auto}
+#scene .floor{display:grid;gap:10px}
+#scene .zone{border:4px solid #000;padding:8px;display:flex;flex-direction:column;gap:10px;align-items:center}
+#scene .zone.on{outline:5px solid #ffcd75}
+#scene .zone h3{font-weight:400;font-size:1.3rem;background:#1a1c2c;color:#fff;padding:2px 10px}
+#scene .hall{border-top:22px solid;border-image:repeating-linear-gradient(90deg,#b13e53 0 22px,#f4f4f4 22px 44px) 22 0 0 0;background:repeating-linear-gradient(90deg,#ef7d57 0 30px,#d96a47 30px 33px)}
+#scene .pass{background:#8b5a3c}
+#scene .kit{background:repeating-conic-gradient(#dde6f0 0 25%,#c2d0e0 0 50%) 0 0/24px 24px}
+#scene .menu{background:#fff8ec;border:6px double #6b3f2a;padding:8px;width:100%;max-width:260px;display:grid;gap:6px;text-align:center}
+#scene .dish[aria-pressed=true]{background:#ffcd75}
+#scene #order{background:#38b764;font-size:1.35rem}
+#scene .set{display:flex;align-items:flex-end;justify-content:center;gap:4px}
+#scene .chair{width:26px;height:56px;border:3px solid #000;border-width:3px 3px 0;background:linear-gradient(#8b5a3c 0 55%,#000 55% 62%,transparent 62%),linear-gradient(90deg,#8b5a3c 6px,transparent 6px 14px,#8b5a3c 14px)}
+#scene .table{width:110px;height:58px;padding:0;background:repeating-conic-gradient(#f4f4f4 0 25%,#b13e53 0 50%) 0 0/16px 16px}
+#scene .man{display:flex;flex-direction:column;align-items:center}
+#scene .man span{background:#fff8ec;padding:0 4px}
+#scene .ticket{width:150px;min-height:92px;border-style:dashed;box-shadow:none;background:#fff;transition:transform .5s}
+#scene .ticket.empty{opacity:.45}
+#scene .on .ticket:not(.empty){transform:rotate(-4deg) scale(1.08)}
+#scene .counter{width:100%;max-width:260px;min-height:70px;background:linear-gradient(#f4f4f4 0 14px,#566c86 14px);color:#fff;padding-top:18px}
+#scene .stove{display:flex;gap:8px;align-items:flex-end}
+#scene .pot{width:66px;height:42px;background:#94b0c2;border:4px solid #000;border-radius:0 0 14px 14px;position:relative}
+#scene .pot i{position:absolute;left:12px;top:-18px;width:8px;height:8px;background:#fff;box-shadow:18px -8px #fff,32px 2px #fff;opacity:0}
+#scene .cooking .pot i{animation:steam .9s steps(4) infinite}
+@keyframes steam{from{opacity:1;transform:translateY(6px)}to{opacity:0;transform:translateY(-16px)}}
+#scene .info{position:sticky;bottom:env(safe-area-inset-bottom,0px);background:#29366f;color:#fff;border:3px solid #000;padding:8px 10px;margin-top:10px}
+#scene #info{min-height:44px}
+#scene .nav{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+#scene #next{background:#ffcd75}
+@media(min-width:760px){
+#scene .floor{grid-template-columns:1.4fr .9fr 1.2fr}}
+@media(prefers-reduced-motion:reduce){
+#scene .cooking .pot i{animation:none;opacity:1}
+#scene .ticket{transition:none}}
+.container.bai{max-width:920px}
+.bai-content h2{font-size:1.15rem;margin:22px 0 6px}
+.bai-content p,.bai-content ul{margin-bottom:8px}
+.bai-content ul{padding-left:20px}
+#done{min-height:48px;width:100%;margin:18px 0;border:0;border-radius:12px;background:var(--primary);color:#fff;font:600 1rem var(--font-sans);cursor:pointer}
+#done:disabled{background:#15803d;cursor:default}
+@media(min-width:760px){#scene .info{position:static}}

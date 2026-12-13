@@ -30,7 +30,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (titleEl) {
       titleEl.textContent = currentLesson.title;
     }
-    if (placeholderEl) {
+    if (currentLesson.content) {
+      showContent(currentLesson, placeholderEl.parentElement);
+    } else if (placeholderEl) {
       placeholderEl.textContent = currentLesson.placeholder;
     }
   } else {
@@ -47,3 +49,37 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 });
+
+// Hiện nội dung bài, cảnh tương tác và nút "Đã hiểu"
+function showContent(lesson, box) {
+  const KEY = "vibecode_progress";
+  document.querySelector(".container").classList.add("bai");
+  box.className = "bai-content";
+  box.innerHTML = lesson.content + '<button id="done">Đã hiểu</button><p id="note" aria-live="polite"></p>';
+  renderLessonScene(box.querySelector("#scene"));
+
+  const btn = box.querySelector("#done");
+  const read = () => {
+    try {
+      const list = JSON.parse(localStorage.getItem(KEY));
+      return Array.isArray(list) ? list : [];
+    } catch {
+      return [];
+    }
+  };
+  const mark = () => {
+    btn.textContent = "Đã hoàn thành bài này";
+    btn.disabled = true;
+  };
+  if (read().includes(lesson.id)) mark();
+  btn.addEventListener("click", () => {
+    try {
+      const list = read();
+      if (!list.includes(lesson.id)) list.push(lesson.id);
+      localStorage.setItem(KEY, JSON.stringify(list));
+      mark();
+    } catch {
+      box.querySelector("#note").textContent = "Trình duyệt đang chặn lưu dữ liệu nên chưa lưu được tiến độ.";
+    }
+  });
+}
