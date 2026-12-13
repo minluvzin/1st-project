@@ -56,8 +56,9 @@ function showContent(lesson, box) {
   document.querySelector(".container").classList.add("bai");
   box.className = "bai-content";
   box.innerHTML = lesson.content + '<button id="done">Đã hiểu</button><p id="note" aria-live="polite"></p>';
-  renderLessonScene(box.querySelector("#scene"));
-  if (lesson.quiz) renderQuiz(lesson.quiz, box.querySelector("#done"));
+  const scenes = { "bai-1": renderLessonScene, "bai-2": renderTerminal };
+  scenes[lesson.id]?.(box.querySelector("#scene"));
+  if (lesson.quiz) renderQuiz(lesson, box.querySelector("#done"));
 
   const btn = box.querySelector("#done");
   const read = () => {
@@ -85,8 +86,9 @@ function showContent(lesson, box) {
   });
 }
 
-// Bài tập nhỏ: chọn Frontend, API hay Backend. Không lưu điểm.
-function renderQuiz(questions, before) {
+// Bài tập nhỏ. Không lưu điểm.
+function renderQuiz(lesson, before) {
+  const questions = lesson.quiz;
   const make = (tag, text, className) => {
     const el = document.createElement(tag);
     el.textContent = text;
@@ -96,14 +98,14 @@ function renderQuiz(questions, before) {
   const score = make("p", "");
   score.setAttribute("aria-live", "polite");
   const correct = new Set();
-  before.before(make("h2", "Bài tập nhỏ: việc này thuộc phần nào?"));
+  before.before(make("h2", lesson.quizTitle));
 
-  questions.forEach(([question, answer, why], index) => {
+  questions.forEach(([question, answer, why, options = ["Frontend", "API", "Backend"]], index) => {
     const card = make("div", "", "quiz-card");
     const row = make("div", "", "quiz-options");
     const result = make("p", "");
     result.setAttribute("aria-live", "polite");
-    ["Frontend", "API", "Backend"].forEach((choice) => {
+    options.forEach((choice) => {
       const button = make("button", choice);
       button.addEventListener("click", () => {
         row.querySelectorAll("button").forEach((b) => (b.className = ""));

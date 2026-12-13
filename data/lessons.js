@@ -17,6 +17,7 @@ const COURSE_DATA = {
         type: "lesson",
         description: "Giao diện người dùng nhìn thấy và hệ thống xử lý phía sau.",
         // Bài tập: [tình huống, đáp án đúng, giải thích]
+        quizTitle: "Bài tập nhỏ: việc này thuộc phần nào?",
         quiz: [
           ["Nút “Mua” quá nhỏ, cần làm to hơn","Frontend","Kích thước nút là thứ bạn nhìn thấy."],
           ["Nhập sai mật khẩu thì không cho vào","Backend","Máy chủ kiểm tra mật khẩu."],
@@ -44,7 +45,22 @@ const COURSE_DATA = {
         title: "Terminal và Localhost",
         type: "lesson",
         description: "Cửa sổ dòng lệnh và cách chạy thử trang web ngay trên máy tính của bạn.",
-        placeholder: "Nội dung bài học 'Terminal và Localhost' đang được biên soạn..."
+        quizTitle: "Bài tập nhỏ",
+        // Bài tập: [câu hỏi, đáp án đúng, giải thích, các lựa chọn]
+        quiz: [
+          ["Trên Windows, bạn gõ lệnh ở đâu?","PowerShell","",["PowerShell","Trình duyệt","Word"]],
+          ["Ai xem được trang localhost của bạn?","Chỉ máy của bạn","",["Mọi người trên mạng","Chỉ máy của bạn"]],
+          ["Lệnh nào để đi vào một thư mục?","cd","",["serve","cd","Ctrl+C"]],
+          ["Muốn tắt máy chủ thì bấm gì?","Ctrl+C","",["Ctrl+V","Ctrl+C","Phím Enter"]],
+          ["Đang chạy thử mà đóng PowerShell thì sao?","Trang không vào được nữa","",["Trang vẫn chạy","Trang không vào được nữa"]]
+        ],
+        content: `
+<p><b>Terminal</b> là cửa sổ để bạn gõ lệnh, bảo máy tính làm việc. Trên Windows, bạn dùng PowerShell.</p>
+<p><b>Localhost</b> là trang web chạy thử ngay trên máy bạn, người ngoài chưa vào được. Giống nấu thử ở nhà trước khi mở quán.</p>
+<h2>Chạy thử một trang web</h2><p>Bấm lần lượt từng lệnh, không cần gõ.</p>
+<div id="scene"></div>
+<h2>Lỗi hay gặp</h2><ul><li>Đứng sai thư mục thì trang báo 404 hoặc hiện không đúng dự án.</li><li>Đóng cửa sổ PowerShell thì máy chủ tắt theo, trang không vào được nữa.</li></ul>
+`
       },
       {
         id: "bai-3",

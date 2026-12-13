@@ -1,0 +1,10 @@
+/* Cửa sổ mô phỏng của Bài 2 */
+.terminal-demo .win{border:2px solid var(--border-color);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.terminal-demo .win>b{display:block;padding:6px 10px;background:var(--border-color);font-size:.85rem}
+.terminal-demo #term{background:#012456;color:#f4f4f4;font:.9rem/1.5 Consolas,monospace;padding:10px;min-height:150px;white-space:pre-wrap;overflow-wrap:anywhere}
+.terminal-demo #web{min-height:120px;padding:14px;text-align:center}
+.terminal-demo .cmds{display:grid;gap:8px}
+.terminal-demo button{min-height:44px;border:2px solid var(--border-color);border-radius:8px;background:var(--bg-card);color:var(--text-main);font:600 .95rem var(--font-sans);cursor:pointer}
+.terminal-demo button:disabled{opacity:.5;cursor:default}
+.terminal-demo button.next{border-color:var(--primary)}
+.quiz-options{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))!important}
