@@ -68,7 +68,14 @@ const COURSE_DATA = {
         title: "Repo và GitHub",
         type: "lesson",
         description: "Nơi lưu trữ mã nguồn và quản lý lịch sử các lần chỉnh sửa.",
-        placeholder: "Nội dung bài học 'Repo và GitHub' đang được biên soạn..."
+        quizTitle: "Bài tập nhỏ",
+        quiz: [
+          ["Lệnh nào để xem file nào vừa thay đổi?","git status","",["git push","git status","git commit"]],
+          ["Commit xong thì GitHub đã có bản mới chưa?","Chưa, còn phải push","",["Có rồi","Chưa, còn phải push"]],
+          ["Repo là gì?","Thư mục dự án có lịch sử","",["Một trang web","Thư mục dự án có lịch sử","Một lỗi"]],
+          ["Thứ gì không nên đưa lên GitHub?","Mật khẩu","",["File index.html","Mật khẩu","File README"]]
+        ],
+        content: "<p><b>Repo</b> là thư mục dự án có ghi lại lịch sử chỉnh sửa. <b>GitHub</b> là nơi giữ một bản repo trên mạng. Công cụ ghi lịch sử tên là <b>Git</b>.</p>\n<h2>Bốn lệnh hay dùng</h2><ul><li><code>git status</code>: xem file nào vừa thay đổi.</li><li><code>git add ten-file</code>: chọn file muốn lưu.</li><li><code>git commit -m \"ghi chú\"</code>: lưu một mốc trên máy.</li><li><code>git push</code>: đẩy các mốc đã lưu lên GitHub.</li></ul>\n<p>Commit giống lưu màn trong trò chơi: làm hỏng thì còn mốc để quay về.</p><h2>Lưu ý</h2><p>Không đưa mật khẩu hay mã bí mật (API key) lên GitHub.</p>"
       },
       {
         id: "bai-4",
@@ -76,7 +83,14 @@ const COURSE_DATA = {
         title: "Bug",
         type: "lesson",
         description: "Lỗi phần mềm là gì và cách tư duy đúng khi gặp lỗi.",
-        placeholder: "Nội dung bài học 'Bug' đang được biên soạn..."
+        quizTitle: "Bài tập nhỏ",
+        quiz: [
+          ["Gặp lỗi, việc đầu tiên nên làm là gì?","Làm lại để thấy lỗi","",["Xoá hết làm lại","Làm lại để thấy lỗi","Bỏ qua"]],
+          ["Câu báo lỗi nào tốt hơn?","Bấm Lưu thì chữ biến mất","",["Web hỏng rồi","Bấm Lưu thì chữ biến mất"]],
+          ["Sửa xong thì làm gì?","Thử lại đúng thao tác cũ","",["Báo xong luôn","Thử lại đúng thao tác cũ"]],
+          ["Dòng báo lỗi màu đỏ thì nên làm gì?","Chép lại gửi cho người giúp","",["Đóng cửa sổ","Chép lại gửi cho người giúp"]]
+        ],
+        content: "<p><b>Bug</b> là lỗi: phần mềm làm khác với điều bạn muốn. Ai làm phần mềm cũng gặp.</p>\n<h2>Gặp lỗi thì làm gì?</h2><ul><li>Làm lại để thấy lỗi xảy ra lần nữa.</li><li>Đọc dòng báo lỗi và chụp màn hình.</li><li>Tìm nguyên nhân rồi mới sửa.</li><li>Sửa xong, thử lại đúng thao tác cũ.</li></ul>\n<h2>Cách báo lỗi cho AI</h2><p>Nói đủ 3 ý: <b>bạn đã làm gì</b>, <b>bạn mong thấy gì</b>, <b>thực tế thấy gì</b>.</p><p>Ví dụ: “Tôi bấm Bài 1. Tôi mong thấy bài học. Trang lại báo 404.”</p>"
       },
       {
         id: "bai-5",
@@ -84,7 +98,15 @@ const COURSE_DATA = {
         title: "Thực hành tổng hợp",
         type: "lesson",
         description: "Ôn tập và kết nối các khái niệm đã học để sẵn sàng chiến boss.",
-        placeholder: "Nội dung bài học 'Thực hành tổng hợp' đang được biên soạn..."
+        quizTitle: "Bài tập nhỏ",
+        quiz: [
+          ["Chữ trên nút bị sai chính tả thuộc phần nào?","Frontend","",["Frontend","API","Backend"]],
+          ["Lệnh nào bật máy chủ chạy thử?","npx serve . -l 3000","",["git push","npx serve . -l 3000","cd"]],
+          ["Muốn đẩy mốc đã lưu lên GitHub?","git push","",["git push","git status"]],
+          ["Trang báo 404 khi chạy thử, nên kiểm tra gì trước?","Địa chỉ và thư mục đang đứng","",["Màu nền","Địa chỉ và thư mục đang đứng"]],
+          ["Bạn bè có mở được localhost trên máy bạn từ nhà họ không?","Không","",["Có","Không"]]
+        ],
+        content: "<p>Ôn nhanh trước khi đấu boss.</p><ul><li><b>Frontend</b> là phần nhìn thấy, <b>Backend</b> xử lý phía sau, <b>API</b> nối hai bên.</li><li><b>Terminal</b> để gõ lệnh, <b>localhost</b> để chạy thử trên máy.</li><li><b>Repo</b> giữ dự án và lịch sử, <b>GitHub</b> giữ bản trên mạng.</li><li><b>Bug</b>: làm lại, tìm nguyên nhân, sửa, thử lại.</li></ul>"
       },
       {
         id: "boss-1",
@@ -92,7 +114,7 @@ const COURSE_DATA = {
         title: "Boss cuối chương 1",
         type: "boss",
         description: "Thử thách lớn: Tạo trang web hoàn chỉnh đầu tiên và chạy trên localhost.",
-        placeholder: "Nội dung thử thách 'Boss cuối chương 1' đang được biên soạn..."
+        content: "<p>Con Bug chặn cửa chương 1. Làm xong 5 nhiệm vụ để hạ nó.</p>"
       }
     ]
   }

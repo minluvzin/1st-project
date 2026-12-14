@@ -14,3 +14,4 @@ Làm tuần tự. Mỗi task là một lát nhỏ chạy được. Làm phần g
 
 ## Bài học tới giờ
 (Ghi ngắn bài học đáng đưa vào AGENTS.md.)
+-làm bản xem thử và duyệt phương án trước, rồi mới đưa code vào dự án.

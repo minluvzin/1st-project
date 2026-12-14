@@ -8,3 +8,5 @@
 .terminal-demo button:disabled{opacity:.5;cursor:default}
 .terminal-demo button.next{border-color:var(--primary)}
 .quiz-options{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))!important}
+.bai-content pre{overflow-x:auto;background:#012456;color:#f4f4f4;padding:10px;border-radius:8px;margin-bottom:8px}
+.bai-content code{overflow-wrap:anywhere}

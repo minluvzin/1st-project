@@ -55,6 +55,11 @@ function showContent(lesson, box) {
   const KEY = "vibecode_progress";
   document.querySelector(".container").classList.add("bai");
   box.className = "bai-content";
+  if (lesson.type === "boss") {
+    box.innerHTML = lesson.content;
+    renderBoss(box);
+    return;
+  }
   box.innerHTML = lesson.content + '<button id="done">Đã hiểu</button><p id="note" aria-live="polite"></p>';
   const scenes = { "bai-1": renderLessonScene, "bai-2": renderTerminal };
   scenes[lesson.id]?.(box.querySelector("#scene"));
