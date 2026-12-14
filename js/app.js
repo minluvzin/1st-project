@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 2. Cập nhật thanh tiến độ từ localStorage
-  const items = (chapter && Array.isArray(chapter.items)) ? chapter.items : [];
+  const items = COURSE_DATA.chapters.flatMap((c) => c.items);
   const completedIds = getCompletedLessonIds();
   const completedCount = items.filter(item => completedIds.includes(item.id)).length;
   const totalItems = items.length;
@@ -93,6 +93,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   itemListEl.innerHTML = "";
 
+  // Chương 2 trở đi: tự tạo khối riêng bên dưới
+  const lists = [itemListEl];
+  COURSE_DATA.chapters.slice(1).forEach((c) => {
+    const section = document.createElement("section");
+    section.className = "chapter-section";
+    section.innerHTML = `<div class="chapter-header"><span class="chapter-badge">Chương ${c.number}</span><h2 class="chapter-title">${escapeHtml(c.title)}</h2><p class="chapter-desc">${escapeHtml(c.description)}</p></div><nav class="item-list"></nav>`;
+    document.querySelector("main").append(section);
+    lists.push(section.querySelector("nav"));
+  });
+
   items.forEach((item) => {
     const isCompleted = completedIds.includes(item.id);
     const isBoss = item.type === "boss";
@@ -115,6 +125,6 @@ document.addEventListener("DOMContentLoaded", () => {
       <span class="item-arrow" aria-hidden="true">→</span>
     `;
 
-    itemListEl.appendChild(card);
+    lists[COURSE_DATA.chapters.findIndex((c) => c.items.includes(item))].appendChild(card);
   });
 });

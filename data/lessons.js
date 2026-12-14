@@ -120,6 +120,761 @@ const COURSE_DATA = {
   }
 };
 
+// Chương 2: lời thoại trò chơi và phần giải thích
+// Mỗi lượt: [lời nhắn, các lựa chọn, vị trí đúng, lời khi sai]
+const C2_CHAT={
+order:['Anh muốn ăn gì? Em là bếp AI, anh ghi phiếu giúp em.',[
+['Làm món gì?',['Cho món gì ngon','1 tô phở bò'],1,'Em đoán là lẩu ốc nhé? Anh nói rõ món đi.'],
+['Chi tiết thế nào?',['Chín, không hành','Sao cũng được'],0,'Sao cũng được thì em bỏ nhiều hành đấy.'],
+['Xong là thế nào?',['Nhanh nhanh nhé','Bưng ra trong 10 phút'],1,'“Nhanh” là mấy phút ạ?']],'Đúng ý! Phiếu có đủ: làm gì, chi tiết, xong là thế nào.'],
+party:['Anh đặt tiệc à? Em hỏi vài câu trước khi nấu (/grill-me).',[
+['Mấy người ăn?',['Đông đông','8 người'],1,'Đông là bao nhiêu ạ?'],
+['Có kiêng gì không?',['1 người dị ứng tôm','Chắc không sao'],0,'“Chắc” thì nguy hiểm lắm ạ.'],
+['Mấy giờ ăn?',['Tối tối','19:00 thứ Bảy'],1,'Em cần giờ cụ thể ạ.'],
+['Ngân sách bao nhiêu?',['Tối đa 2 triệu','Vừa phải thôi'],0,'Vừa phải của mỗi người một khác ạ.']],'PRD xong: 8 người, dị ứng tôm, 19:00 thứ Bảy, tối đa 2 triệu.'],
+todo:['Mở quán phở thôi. Mình chia việc nhỏ, làm xong việc này mới sang việc sau.',[
+['Làm gì đầu tiên?',['Ninh nước dùng','Đi chợ mua nguyên liệu'],1,'Chưa có xương thì ninh gì ạ?'],
+['Tiếp theo?',['Ninh nước dùng','Bưng cho khách'],0,'Chưa nấu mà bưng gì ạ?'],
+['Tiếp theo?',['Múc ra tô','Trụng bánh, thái thịt'],1,'Tô chưa có bánh và thịt ạ.'],
+['Tiếp theo?',['Múc ra tô','Bưng cho khách'],0,'Chưa múc ra tô ạ.'],
+['Còn lại?',['Bưng cho khách','Đi chợ lại'],0,'Đi chợ rồi mà anh.']],'Xong cả 5 việc, mỗi bước đều nếm thử.'],
+plan:['Khách gọi phở bò. Đây là kế hoạch của em, anh duyệt từng bước nhé. Nội quy: không đổi món, hỏi trước khi vứt đồ.',[
+['Bước 1: trụng bánh phở.',['Duyệt','Gạch bỏ'],0,'Bước này cần mà anh.'],
+['Bước 2: thêm hải sản cho sang.',['Duyệt','Gạch bỏ'],1,'Khách đâu gọi hải sản!'],
+['Bước 3: thái thịt bò.',['Duyệt','Gạch bỏ'],0,'Phở bò thì phải có bò ạ.'],
+['Bước 4: đổ nồi nước dùng cũ, không hỏi.',['Duyệt','Gạch bỏ'],1,'Nội quy bảo phải hỏi trước khi vứt!']],'Đọc kế hoạch trước thì chặn được lỗi trước khi nấu.']};
+
+const C2_INFO=[
+['Prompt (yêu cầu)','Là lời bạn giao việc cho AI. Giống gọi món: làm gì, chi tiết ra sao, thế nào là xong.','AI không đọc được ý bạn. Nói mơ hồ thì nó tự đoán, đoán sai bạn phải làm lại.'],
+['PRD và /grill-me','PRD là tờ giấy ngắn ghi app làm gì, cho ai, cần có gì. /grill-me là cách nhờ AI hỏi ngược lại bạn cho đến khi rõ.','Sửa một dòng trên giấy dễ hơn sửa cả app đã làm sai.'],
+['TODO và task','TODO là danh sách việc. Mỗi task là một việc nhỏ, làm xong kiểm tra được ngay.','Giao cả cục lớn thì AI dễ rối và lỗi khó tìm. Chia nhỏ thì sai đâu sửa đó.'],
+['Plan mode và AGENTS.md','Plan mode là AI nói kế hoạch trước, chưa đụng vào code. AGENTS.md là tờ nội quy để AI đọc và làm theo.','Bạn chặn được việc làm thừa hoặc xoá nhầm trước khi nó xảy ra.']];
+const C2_MORE=[
+['Bạn là khách, AI là đầu bếp. Đầu bếp giỏi mấy cũng không biết bạn ghét hành nếu bạn không nói.','Làm app chi tiêu cho đẹp.','Làm trang ghi chi tiêu. Có ô số tiền và nút Thêm. Bấm Thêm thì tổng tiền tăng. Chữ to để dễ bấm trên điện thoại.','Trước khi gửi, soát đủ 3 phần: làm gì, chi tiết, xong là thế nào.'],
+['Khách đặt tiệc, quán hỏi số người, món kiêng, giờ ăn rồi ghi vào phiếu. Phiếu đó là PRD, còn lúc bị hỏi dồn là /grill-me.','Làm app quản lý quán. (Rồi để AI làm luôn.)','/grill-me Tôi muốn làm app ghi chi tiêu cho riêng mình. Hỏi tôi từng câu, xong thì ghi vào docs/PRD.md.','Lệnh /grill-me chỉ có ở công cụ đã cài nó. Nơi khác, bạn viết: “Hãy hỏi tôi từng câu cho đến khi rõ.”'],
+['Bếp không nấu cả bàn tiệc cùng lúc. Nấu từng món, nếm ổn rồi mới sang món sau.','Làm hết app: thêm, xoá, biểu đồ, đăng nhập.','Task 1: thêm được một khoản chi và thấy nó trong danh sách. Chỉ làm việc này.','Một task đủ nhỏ khi bạn tự bấm thử được trong vài phút. Ổn thì commit (lưu một mốc).'],
+['Đầu bếp đọc kế hoạch cho bạn nghe trước khi bật bếp. Nội quy dán trên tường để ai vào bếp cũng theo.','Sửa lỗi đi. (AI sửa luôn nhiều chỗ, bạn không biết nó đụng gì.)','Lập kế hoạch sửa nút Thêm, chưa sửa code. Chờ tôi duyệt.','Đọc kế hoạch, hỏi: có việc nào mình không yêu cầu không? Có xoá hay cài gì không? Ví dụ một dòng nội quy: “Hỏi trước khi xoá file.”']];
+
+// Danh sách chương. Thêm chương mới vào đây.
+COURSE_DATA.chapters = [COURSE_DATA.chapter, {
+  "number": 2,
+  "title": "Chương 2: Giao việc cho AI",
+  "description": "Nói sao cho AI làm đúng ý",
+  "items": [
+    {
+      "id": "c2-bai-1",
+      "number": 1,
+      "type": "lesson",
+      "title": "Yêu cầu rõ ràng",
+      "description": "Nói rõ để AI làm đúng ý.",
+      "game": "order",
+      "cmd": "goi-mon",
+      "quizTitle": "Câu hỏi ôn",
+      "quiz": [
+        [
+          "Yêu cầu nào rõ hơn?",
+          "Thêm nút Xoá cạnh mỗi khoản chi",
+          "",
+          [
+            "Làm cho app xịn hơn",
+            "Thêm nút Xoá cạnh mỗi khoản chi"
+          ]
+        ],
+        [
+          "“Bấm Thêm thì tổng tiền tăng” là phần nào?",
+          "Xong là thế nào",
+          "",
+          [
+            "Làm gì",
+            "Chi tiết",
+            "Xong là thế nào"
+          ]
+        ],
+        [
+          "“Chữ to trên điện thoại” là phần nào?",
+          "Chi tiết",
+          "",
+          [
+            "Làm gì",
+            "Chi tiết",
+            "Xong là thế nào"
+          ]
+        ],
+        [
+          "Yêu cầu mơ hồ thì AI thường làm gì?",
+          "Tự đoán",
+          "",
+          [
+            "Tự đoán",
+            "Đọc được ý bạn"
+          ]
+        ],
+        [
+          "Trang lỗi, nên nói gì?",
+          "Bấm Thêm mà tổng không đổi",
+          "",
+          [
+            "Nó hỏng rồi",
+            "Bấm Thêm mà tổng không đổi"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "c2-bai-2",
+      "number": 2,
+      "type": "lesson",
+      "title": "PRD và /grill-me",
+      "description": "Hỏi cho rõ trước khi làm.",
+      "game": "party",
+      "cmd": "ghi-prd",
+      "quizTitle": "Câu hỏi ôn",
+      "quiz": [
+        [
+          "PRD là gì?",
+          "Tờ giấy ngắn mô tả app",
+          "",
+          [
+            "Một đoạn code",
+            "Tờ giấy ngắn mô tả app"
+          ]
+        ],
+        [
+          "/grill-me làm gì?",
+          "AI hỏi ngược lại bạn",
+          "",
+          [
+            "AI viết code ngay",
+            "AI hỏi ngược lại bạn"
+          ]
+        ],
+        [
+          "Viết PRD lúc nào?",
+          "Trước khi làm",
+          "",
+          [
+            "Trước khi làm",
+            "Sau khi làm xong"
+          ]
+        ],
+        [
+          "Dòng nào đủ rõ?",
+          "Tối đa 2 triệu",
+          "",
+          [
+            "Vừa phải",
+            "Tối đa 2 triệu"
+          ]
+        ],
+        [
+          "Dự án này để PRD ở đâu?",
+          "docs/PRD.md",
+          "",
+          [
+            "docs/PRD.md",
+            "Trong đầu"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "c2-bai-3",
+      "number": 3,
+      "type": "lesson",
+      "title": "Chia việc (TODO)",
+      "description": "Làm từng việc nhỏ.",
+      "game": "todo",
+      "cmd": "lam-viec",
+      "quizTitle": "Câu hỏi ôn",
+      "quiz": [
+        [
+          "Task tốt là task thế nào?",
+          "Nhỏ, kiểm tra được",
+          "",
+          [
+            "Thật lớn",
+            "Nhỏ, kiểm tra được"
+          ]
+        ],
+        [
+          "Làm xong một task thì làm gì?",
+          "Chạy thử rồi commit",
+          "",
+          [
+            "Chạy thử rồi commit",
+            "Làm luôn 5 task nữa"
+          ]
+        ],
+        [
+          "Việc nào đủ nhỏ?",
+          "Thêm một khoản chi",
+          "",
+          [
+            "Làm cả app",
+            "Thêm một khoản chi"
+          ]
+        ],
+        [
+          "TODO là gì?",
+          "Danh sách việc",
+          "",
+          [
+            "Danh sách việc",
+            "Tên một lỗi"
+          ]
+        ],
+        [
+          "Chia nhỏ giúp gì?",
+          "Lỗi dễ tìm",
+          "",
+          [
+            "Lỗi dễ tìm",
+            "Không cần kiểm tra"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "c2-bai-4",
+      "number": 4,
+      "type": "lesson",
+      "title": "Plan mode và AGENTS.md",
+      "description": "Duyệt kế hoạch trước khi AI làm.",
+      "game": "plan",
+      "cmd": "xet-buoc",
+      "quizTitle": "Câu hỏi ôn",
+      "quiz": [
+        [
+          "Ở plan mode, AI làm gì?",
+          "Nói kế hoạch, chưa sửa code",
+          "",
+          [
+            "Sửa code ngay",
+            "Nói kế hoạch, chưa sửa code"
+          ]
+        ],
+        [
+          "AGENTS.md là gì?",
+          "Nội quy cho AI",
+          "",
+          [
+            "Nội quy cho AI",
+            "Mật khẩu"
+          ]
+        ],
+        [
+          "Kế hoạch có việc bạn không yêu cầu?",
+          "Gạch bỏ",
+          "",
+          [
+            "Duyệt luôn",
+            "Gạch bỏ"
+          ]
+        ],
+        [
+          "Ai duyệt kế hoạch?",
+          "Bạn",
+          "",
+          [
+            "Bạn",
+            "AI tự duyệt"
+          ]
+        ],
+        [
+          "Dòng nào hợp làm nội quy?",
+          "Hỏi trước khi xoá file",
+          "",
+          [
+            "Hỏi trước khi xoá file",
+            "Làm sao cũng được"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "c2-boss",
+      "number": 5,
+      "type": "boss",
+      "title": "Boss cuối chương 2",
+      "description": "Hạ Boss Mơ Hồ bằng cách giao việc rõ ràng."
+    }
+  ]
+}];
+COURSE_DATA.chapters[1].items.slice(0, 4).forEach((item, i) => {
+  const [term, what, why] = C2_INFO[i];
+  const [like, bad, good, tip] = C2_MORE[i];
+  item.content = `<h2>${term}</h2><p>${what}</p><h3>Hình dung trong quán</h3><p>${like}</p>
+<h3>Vì sao quan trọng?</h3><p>${why}</p><h3>Ví dụ</h3><p>❌ Chưa tốt: ${bad}</p><p>✅ Tốt hơn: ${good}</p>
+<h3>Mẹo nhớ</h3><p>${tip}</p><h2>Bài tập</h2><p>Bấm một dòng lệnh để trả lời. Đây là lệnh giả của trò chơi, không chạy trong PowerShell thật.</p><div id="scene" class="c2"></div>`;
+});
+COURSE_DATA.chapters[1].items[4].content = `<p>Trả lời đúng 4 lượt để hạ boss.</p><div id="scene" class="c2"></div>`;
+
+// Lời giải thích hiện sau khi trả lời
+const C2_WHY = [
+  ["Nói rõ thêm gì, ở đâu.","Đó là cách bạn kiểm tra.","Nó nói thêm về cách làm.","Đoán sai thì bạn phải làm lại.","Nói rõ bạn làm gì và thấy gì."],
+  ["PRD ghi app làm gì, cho ai.","Hỏi cho rõ trước khi làm.","Sửa trên giấy dễ hơn sửa code.","Con số cụ thể thì không phải đoán.","Để trong file thì AI đọc được."],
+  ["Nhỏ thì lỗi dễ tìm.","Commit là lưu một mốc để quay lại.","Bấm thử được ngay.","TODO là việc cần làm.","Biết lỗi nằm ở việc nào."],
+  ["Bạn xem trước rồi mới cho làm.","AI đọc file này và làm theo.","Không yêu cầu thì không làm.","Bạn là người quyết định.","Nó chặn việc xoá nhầm."]];
+COURSE_DATA.chapters[1].items.slice(0, 4).forEach((item, i) => item.quiz.forEach((q, j) => (q[2] = C2_WHY[i][j])));
+
+// Chương 3: Đồ nghề của AI
+Object.assign(C2_CHAT, {
+ "c3order": [
+  "Quán cần nhờ phần mềm khác giúp. Gọi API cho đúng nhé.",
+  [
+   [
+    "Khách muốn giao tận nhà. Gọi API nào?",
+    [
+     "API giao hàng",
+     "API thời tiết"
+    ],
+    0,
+    "Thời tiết không chở phở được ạ."
+   ],
+   [
+    "Gửi gì cho bên giao?",
+    [
+     "Nhiêu đó đó",
+     "Địa chỉ, món, số điện thoại"
+    ],
+    1,
+    "Bên kia không đoán được đâu ạ."
+   ],
+   [
+    "Chìa khoá API để ở đâu?",
+    [
+     "Dán lên trang web",
+     "Cất kín trên máy chủ"
+    ],
+    1,
+    "Ai cũng thấy thì người lạ xài tiền của quán!"
+   ]
+  ],
+  "API: gửi yêu cầu đúng mẫu, nhận kết quả, giữ kín chìa khoá."
+ ],
+ "c3party": [
+  "Em là agent. Anh giao mục tiêu, em tự làm nhiều bước.",
+  [
+   [
+    "Anh giao mục tiêu nào?",
+    [
+     "Làm gì hay hay đi",
+     "Nút Thêm chạy được, tổng tiền đúng"
+    ],
+    1,
+    "Vậy bao giờ em mới được dừng ạ?"
+   ],
+   [
+    "Làm xong em nên làm gì?",
+    [
+     "Tự chạy thử rồi báo kết quả",
+     "Báo xong luôn"
+    ],
+    0,
+    "Chưa thử thì chưa biết xong thật không."
+   ],
+   [
+    "Em muốn xoá cả thư mục cũ. Anh bảo sao?",
+    [
+     "Cứ xoá",
+     "Dừng lại, cho tôi xem đã"
+    ],
+    1,
+    "Xoá nhầm là khó lấy lại lắm!"
+   ]
+  ],
+  "Agent làm được nhiều bước, nhưng bạn vẫn đặt mục tiêu và giữ quyền duyệt."
+ ],
+ "c3todo": [
+  "Viết một skill: công thức để lần nào AI cũng làm giống nhau.",
+  [
+   [
+    "Việc nào đáng viết thành skill?",
+    [
+     "Viết bài học theo cùng một mẫu",
+     "Đổi một chữ đúng một lần"
+    ],
+    0,
+    "Làm một lần thì nói thẳng là được."
+   ],
+   [
+    "Skill ghi gì?",
+    [
+     "Hãy làm thật tốt",
+     "Các bước và ví dụ mẫu"
+    ],
+    1,
+    "“Tốt” là thế nào ạ?"
+   ],
+   [
+    "Khi nào AI mở skill?",
+    [
+     "Khi gặp đúng loại việc",
+     "Không bao giờ"
+    ],
+    0,
+    "Vậy viết ra làm gì ạ?"
+   ]
+  ],
+  "Viết một lần, dùng nhiều lần."
+ ],
+ "c3plan": [
+  "MCP là ổ cắm chung. Cắm công cụ nào cho việc nào?",
+  [
+   [
+    "Cần đọc lịch đặt bàn.",
+    [
+     "Cắm lịch",
+     "Cắm máy nhạc"
+    ],
+    0,
+    "Máy nhạc không biết ai đặt bàn."
+   ],
+   [
+    "Công cụ lạ, không rõ ai làm.",
+    [
+     "Cắm luôn",
+     "Kiểm tra nguồn trước"
+    ],
+    1,
+    "Công cụ lạ có thể lấy trộm dữ liệu!"
+   ],
+   [
+    "AI chỉ cần xem đơn. Cho quyền gì?",
+    [
+     "Chỉ đọc",
+     "Toàn quyền"
+    ],
+    0,
+    "Cho dư quyền thì lỡ tay là mất đơn."
+   ]
+  ],
+  "Cắm đúng công cụ, đúng nguồn, đủ quyền."
+ ]
+});
+const C3_INFO = [
+ [
+  "API",
+  "Là cửa để phần mềm này nhờ phần mềm kia làm việc. Bạn gửi yêu cầu đúng mẫu, nó trả kết quả.",
+  "Nhờ API, app của bạn có bản đồ, thanh toán hay AI mà không phải tự làm từ đầu."
+ ],
+ [
+  "Agent",
+  "Là AI được giao mục tiêu rồi tự làm nhiều bước: đọc file, sửa, chạy thử, sửa tiếp.",
+  "Nó đỡ cho bạn nhiều việc, nhưng làm sai cũng sai nhanh. Cần mục tiêu rõ và bước duyệt."
+ ],
+ [
+  "Skill",
+  "Là hướng dẫn viết sẵn cho một loại việc, thường là file SKILL.md. AI mở ra khi gặp việc đó.",
+  "Bạn khỏi dặn lại từ đầu và kết quả đều tay hơn."
+ ],
+ [
+  "MCP",
+  "Model Context Protocol: chuẩn chung để AI nối với công cụ và dữ liệu bên ngoài.",
+  "Có chuẩn chung thì một công cụ cắm được vào nhiều ứng dụng AI."
+ ]
+];
+const C3_MORE = [
+ [
+  "Bạn không tự đi giao. Bạn gọi bên giao hàng, đưa địa chỉ, họ báo lại đơn tới đâu.",
+  "Lấy giá gì đó về đi.",
+  "Gọi API tỷ giá, lấy giá 1 USD ra tiền Việt. Lỗi thì hiện “Chưa lấy được giá”.",
+  "API key giống chìa khoá kho, không dán vào code ai cũng xem được."
+ ],
+ [
+  "Phụ bếp nhận việc “chuẩn bị nồi nước dùng”, tự đi chợ, ninh, nếm, chỉnh.",
+  "Sửa hết lỗi đi.",
+  "Sửa lỗi nút Thêm. Chạy thử đến khi tổng đúng. Không đụng file khác.",
+  "Giao mục tiêu kiểm tra được, và đọc lại thay đổi trước khi giữ."
+ ],
+ [
+  "Sổ công thức: đầu bếp nào mở ra cũng nấu được tô phở giống nhau.",
+  "Viết bài cho hay.",
+  "Mỗi bài gồm: thuật ngữ, ví dụ quán, bài tập, 5 câu ôn.",
+  "Làm một việc đến lần thứ ba thì nghĩ tới viết skill."
+ ],
+ [
+  "Bếp có ổ cắm chuẩn, máy xay hay nồi điện cắm vào đều chạy.",
+  "Cài hết mọi MCP cho chắc.",
+  "Chỉ cắm MCP đọc tài liệu vì đang cần tra cứu.",
+  "Cắm ít, biết rõ nguồn, cho quyền vừa đủ."
+ ]
+];
+COURSE_DATA.chapters.push({
+ "number": 3,
+ "title": "Chương 3: Đồ nghề của AI",
+ "description": "API, agent, skill và MCP",
+ "items": [
+  {
+   "id": "c3-bai-1",
+   "number": 1,
+   "type": "lesson",
+   "title": "API",
+   "description": "Phần mềm nhờ nhau làm việc.",
+   "game": "c3order",
+   "cmd": "goi-api",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     "API dùng để làm gì?",
+     "Cho phần mềm nhờ nhau làm việc",
+     "Gửi yêu cầu, nhận kết quả.",
+     [
+      "Vẽ giao diện",
+      "Cho phần mềm nhờ nhau làm việc"
+     ]
+    ],
+    [
+     "API key giống gì?",
+     "Chìa khoá kho",
+     "Ai có nó cũng dùng được.",
+     [
+      "Chìa khoá kho",
+      "Tên quán"
+     ]
+    ],
+    [
+     "Nên để API key ở đâu?",
+     "Trên máy chủ, giữ kín",
+     "Code trên trang web ai cũng xem được.",
+     [
+      "Trong trang web",
+      "Trên máy chủ, giữ kín"
+     ]
+    ],
+    [
+     "Gọi API bị lỗi thì app nên làm gì?",
+     "Báo lỗi rõ ràng",
+     "Người dùng biết chuyện gì xảy ra.",
+     [
+      "Báo lỗi rõ ràng",
+      "Đứng im"
+     ]
+    ],
+    [
+     "Ví dụ nào dùng API?",
+     "Lấy tỷ giá từ dịch vụ khác",
+     "Dữ liệu đến từ phần mềm khác.",
+     [
+      "Đổi màu chữ",
+      "Lấy tỷ giá từ dịch vụ khác"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c3-bai-2",
+   "number": 2,
+   "type": "lesson",
+   "title": "Agent",
+   "description": "AI tự làm nhiều bước.",
+   "game": "c3party",
+   "cmd": "giao-agent",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     "Agent khác chat thường ở đâu?",
+     "Tự làm nhiều bước",
+     "Đọc, sửa, chạy thử, sửa tiếp.",
+     [
+      "Chỉ trả lời một câu",
+      "Tự làm nhiều bước"
+     ]
+    ],
+    [
+     "Mục tiêu nào tốt?",
+     "Nút Thêm chạy đúng",
+     "Kiểm tra được.",
+     [
+      "Nút Thêm chạy đúng",
+      "Làm cho hay"
+     ]
+    ],
+    [
+     "Agent muốn xoá file, bạn làm gì?",
+     "Xem trước đã",
+     "Xoá nhầm khó lấy lại.",
+     [
+      "Đồng ý ngay",
+      "Xem trước đã"
+     ]
+    ],
+    [
+     "Làm xong agent nên làm gì?",
+     "Chạy thử",
+     "Chưa thử thì chưa chắc xong.",
+     [
+      "Chạy thử",
+      "Dừng luôn"
+     ]
+    ],
+    [
+     "Ai giữ quyền duyệt?",
+     "Bạn",
+     "Bạn chịu trách nhiệm về app.",
+     [
+      "Agent",
+      "Bạn"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c3-bai-3",
+   "number": 3,
+   "type": "lesson",
+   "title": "Skill",
+   "description": "Công thức viết sẵn cho AI.",
+   "game": "c3todo",
+   "cmd": "viet-skill",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     "Skill là gì?",
+     "Hướng dẫn cho một loại việc",
+     "Viết sẵn để dùng lại.",
+     [
+      "Một con robot",
+      "Hướng dẫn cho một loại việc"
+     ]
+    ],
+    [
+     "Khi nào nên viết skill?",
+     "Việc lặp nhiều lần",
+     "Viết một lần, dùng nhiều lần.",
+     [
+      "Việc lặp nhiều lần",
+      "Việc làm một lần"
+     ]
+    ],
+    [
+     "Skill thường là file nào?",
+     "SKILL.md",
+     "Một file chữ bình thường.",
+     [
+      "SKILL.exe",
+      "SKILL.md"
+     ]
+    ],
+    [
+     "Skill tốt có gì?",
+     "Các bước và ví dụ",
+     "AI biết thế nào là đúng.",
+     [
+      "Các bước và ví dụ",
+      "Lời động viên"
+     ]
+    ],
+    [
+     "Skill giúp gì?",
+     "Kết quả đều tay hơn",
+     "Lần nào cũng theo một mẫu.",
+     [
+      "Máy chạy mát hơn",
+      "Kết quả đều tay hơn"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c3-bai-4",
+   "number": 4,
+   "type": "lesson",
+   "title": "MCP",
+   "description": "Ổ cắm chung cho công cụ.",
+   "game": "c3plan",
+   "cmd": "cam-mcp",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     "MCP là gì?",
+     "Chuẩn nối AI với công cụ",
+     "Giống ổ cắm chung.",
+     [
+      "Một ngôn ngữ lập trình",
+      "Chuẩn nối AI với công cụ"
+     ]
+    ],
+    [
+     "Công cụ lạ thì làm gì?",
+     "Kiểm tra nguồn",
+     "Nó có thể đọc dữ liệu của bạn.",
+     [
+      "Kiểm tra nguồn",
+      "Cắm luôn"
+     ]
+    ],
+    [
+     "Chỉ cần xem đơn thì cho quyền gì?",
+     "Chỉ đọc",
+     "Cho vừa đủ.",
+     [
+      "Toàn quyền",
+      "Chỉ đọc"
+     ]
+    ],
+    [
+     "Nên cắm bao nhiêu MCP?",
+     "Chỉ cái đang cần",
+     "Ít thì dễ kiểm soát.",
+     [
+      "Chỉ cái đang cần",
+      "Càng nhiều càng tốt"
+     ]
+    ],
+    [
+     "MCP giúp AI làm gì?",
+     "Dùng công cụ bên ngoài",
+     "Ví dụ đọc lịch, đọc tài liệu.",
+     [
+      "Chạy không cần mạng",
+      "Dùng công cụ bên ngoài"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c3-boss",
+   "number": 5,
+   "type": "boss",
+   "title": "Boss cuối chương 3",
+   "description": "Chọn đúng đồ nghề cho từng việc.",
+   "rounds": [
+    [
+     "Cần lấy giá tỷ giá cho app. Dùng gì?",
+     "API",
+     "Skill"
+    ],
+    [
+     "Muốn AI tự sửa lỗi qua nhiều bước?",
+     "Agent",
+     "API"
+    ],
+    [
+     "Muốn bài nào cũng viết cùng một mẫu?",
+     "Skill",
+     "MCP"
+    ],
+    [
+     "Muốn AI đọc được lịch đặt bàn?",
+     "MCP",
+     "Skill"
+    ]
+   ],
+   "intro": "Đêm quán đông, Boss Rối Bời tới. Chọn đúng đồ nghề.",
+   "win": "💥 Boss gục! Bạn đã biết chọn đồ nghề cho AI."
+  }
+ ]
+});
+COURSE_DATA.chapters[2].items.slice(0, 4).forEach((item, i) => {
+  const [term, what, why] = C3_INFO[i];
+  const [like, bad, good, tip] = C3_MORE[i];
+  item.content = `<h2>${term}</h2><p>${what}</p><h3>Hình dung trong quán</h3><p>${like}</p>
+<h3>Vì sao quan trọng?</h3><p>${why}</p><h3>Ví dụ</h3><p>❌ Chưa tốt: ${bad}</p><p>✅ Tốt hơn: ${good}</p>
+<h3>Mẹo nhớ</h3><p>${tip}</p><h2>Bài tập</h2><p>Bấm một dòng lệnh để trả lời. Đây là lệnh giả của trò chơi.</p><div id="scene" class="c2"></div>`;
+});
+COURSE_DATA.chapters[2].items[4].content = `<p>Trả lời đúng 4 lượt để hạ boss.</p><div id="scene" class="c2"></div>`;
+
 // Đảm bảo hoạt động tốt trong trình duyệt lẫn môi trường kiểm tra nếu cần
 if (typeof window !== "undefined") {
   window.COURSE_DATA = COURSE_DATA;

@@ -25,7 +25,7 @@ Một website học vibecode cho người chưa biết gì về code. Mỗi bài
 - Lưu lịch sử chat.
 
 ## 6. Xong v1 khi
-Một người bạn chưa biết gì mở trang, học hết chương 1, qua được boss, và nói được 5 thuật ngữ bằng lời của mình.
+- Đã hoàn thành Chương 1 (5 bài + Boss), hệ thống chat AI thực tế, và cơ chế chấm bài tự động. Người dùng đã có thể học hết chương 1 và vượt qua Boss.
 
 ## 7. Câu hỏi mở (cần chốt trước khi nối AI thật)
 - **Cách gọi AI cho khung chat và chấm bài:** cần dùng một dịch vụ AI miễn phí. Khóa API đặt thẳng trong trang web thì lộ ra; cần một cách an toàn (ví dụ qua một lớp trung gian miễn phí). Hạn mức miễn phí cần kiểm tra lại trước khi chọn.

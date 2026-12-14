@@ -15,7 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const metaEl = document.getElementById("lesson-meta");
   const placeholderEl = document.getElementById("lesson-placeholder");
 
-  const items = COURSE_DATA.chapter?.items || [];
+  const chapter = COURSE_DATA.chapters.find((c) => c.items.some((item) => item.id === lessonId)) || COURSE_DATA.chapter;
+  const items = chapter.items;
   const currentLesson = items.find((item) => item.id === lessonId);
 
   if (currentLesson) {
@@ -25,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Cập nhật thông tin trong trang
     if (metaEl) {
       const typeLabel = currentLesson.type === "boss" ? "Thử thách Boss" : `Bài ${currentLesson.number}`;
-      metaEl.textContent = `Chương ${COURSE_DATA.chapter.number} • ${typeLabel}`;
+      metaEl.textContent = `Chương ${chapter.number} • ${typeLabel}`;
     }
     if (titleEl) {
       titleEl.textContent = currentLesson.title;
@@ -55,6 +56,18 @@ function showContent(lesson, box) {
   const KEY = "vibecode_progress";
   document.querySelector(".container").classList.add("bai");
   box.className = "bai-content";
+  const c2 = /^c[23]-/.test(lesson.id);
+  if (c2 && lesson.type === "boss") {
+    box.innerHTML = lesson.content;
+    renderC2(lesson, box.querySelector("#scene"), () => {
+      try {
+        const list = JSON.parse(localStorage.getItem(KEY)) || [];
+        if (!list.includes(lesson.id)) list.push(lesson.id);
+        localStorage.setItem(KEY, JSON.stringify(list));
+      } catch {}
+    });
+    return;
+  }
   if (lesson.type === "boss") {
     box.innerHTML = lesson.content;
     renderBoss(box);
@@ -63,6 +76,7 @@ function showContent(lesson, box) {
   box.innerHTML = lesson.content + '<button id="done">Đã hiểu</button><p id="note" aria-live="polite"></p>';
   const scenes = { "bai-1": renderLessonScene, "bai-2": renderTerminal };
   scenes[lesson.id]?.(box.querySelector("#scene"));
+  if (c2) renderC2(lesson, box.querySelector("#scene"));
   if (lesson.quiz) renderQuiz(lesson, box.querySelector("#done"));
 
   const btn = box.querySelector("#done");
