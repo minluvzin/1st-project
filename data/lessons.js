@@ -875,6 +875,827 @@ COURSE_DATA.chapters[2].items.slice(0, 4).forEach((item, i) => {
 });
 COURSE_DATA.chapters[2].items[4].content = `<p>Trả lời đúng 4 lượt để hạ boss.</p><div id="scene" class="c2"></div>`;
 
+// Chương 4: Đưa app lên mạng
+Object.assign(C2_CHAT, {
+ "c4order": [
+  "Quán muốn thử món mới mà không làm hỏng thực đơn đang bán. Dùng nhánh Git.",
+  [
+   [
+    "Trước khi sửa, làm gì?",
+    [
+     "Sửa thẳng trên main",
+     "Tạo nhánh mới"
+    ],
+    1,
+    "main là thực đơn đang bán, hỏng là khách thấy ngay."
+   ],
+   [
+    "Sửa xong một việc?",
+    [
+     "Commit để lưu mốc",
+     "Để đó, mai tính"
+    ],
+    0,
+    "Không lưu mốc thì khó quay lại."
+   ],
+   [
+    "Chạy thử thấy ổn?",
+    [
+     "Xoá main",
+     "Merge nhánh vào main"
+    ],
+    1,
+    "Xoá main là mất thực đơn!"
+   ]
+  ],
+  "Tạo nhánh, commit, chạy thử, rồi merge."
+ ],
+ "c4party": [
+  "Chìa khoá kho (API key) không được dán ngoài cửa quán.",
+  [
+   [
+    "Cất key ở đâu trên máy?",
+    [
+     "File .env",
+     "File index.html"
+    ],
+    0,
+    "Ai mở trang cũng đọc được index.html."
+   ],
+   [
+    "Để .env không bị đưa lên GitHub?",
+    [
+     "Đổi tên cho khó đoán",
+     "Ghi .env vào .gitignore"
+    ],
+    1,
+    "Đổi tên thì file vẫn bị đưa lên."
+   ],
+   [
+    "Lỡ đẩy key lên GitHub rồi?",
+    [
+     "Thu hồi key, tạo key mới",
+     "Xoá file là xong"
+    ],
+    0,
+    "Lịch sử Git vẫn còn key cũ ạ."
+   ]
+  ],
+  "Key để trong .env, .env nằm trong .gitignore, lộ thì đổi ngay."
+ ],
+ "c4todo": [
+  "Deploy là mở cửa quán: người khác vào được web của bạn.",
+  [
+   [
+    "Trước khi mở cửa?",
+    [
+     "Chạy thử trên máy",
+     "Đẩy lên luôn"
+    ],
+    0,
+    "Chưa nếm mà đã bưng ra ạ?"
+   ],
+   [
+    "Web HTML/CSS/JS thuần, đăng ở đâu cho dễ?",
+    [
+     "Gửi file zip cho bạn bè",
+     "GitHub Pages"
+    ],
+    1,
+    "File zip thì không phải web ai cũng vào được."
+   ],
+   [
+    "Đăng xong làm gì?",
+    [
+     "Mở link trên điện thoại thử",
+     "Đóng máy đi ngủ"
+    ],
+    0,
+    "Lỡ link trắng trang thì sao ạ?"
+   ]
+  ],
+  "Chạy thử, đăng, rồi mở link kiểm tra."
+ ]
+});
+const C4_INFO = [
+ [
+  "Nhánh Git (branch)",
+  "Là một bản làm việc riêng của dự án. Sửa trên nhánh không làm đổi nhánh chính (main).",
+  "Thử sai thoải mái, bản đang chạy vẫn nguyên."
+ ],
+ [
+  "File .env",
+  "Là file chữ chứa thông tin bí mật như API key, để tách khỏi code.",
+  "Lộ key thì người lạ dùng được, có thể tốn tiền của bạn."
+ ],
+ [
+  "Deploy",
+  "Là đưa app từ máy bạn lên mạng để người khác mở bằng một đường link.",
+  "Chưa deploy thì chỉ mình bạn thấy app."
+ ]
+];
+const C4_MORE = [
+ [
+  "Bếp thử món mới ở bàn riêng, ngon rồi mới ghi vào thực đơn.",
+  "Sửa thẳng trên main, hỏng mới tính.",
+  "git checkout -b them-mon-moi, sửa, chạy thử, commit, rồi merge.",
+  "Mỗi việc một nhánh."
+ ],
+ [
+  "Chìa khoá kho cất trong ngăn khoá, không treo ngoài cửa.",
+  "const KEY = \"ma-that\" viết thẳng trong file JS.",
+  "KEY nằm trong .env trên máy chủ, .gitignore có dòng .env.",
+  "Web chỉ có HTML/JS không giấu được key, kể cả khi bạn dùng .env. Cần máy chủ đứng giữa."
+ ],
+ [
+  "Nấu ngon rồi thì mở cửa đón khách.",
+  "Đẩy lên rồi gửi link ngay, không mở thử.",
+  "GitHub Pages: vào Settings, mục Pages, chọn nhánh main, rồi mở link thử.",
+  "Repo công khai thì ai cũng đọc được code. Soát bí mật trước."
+ ]
+];
+COURSE_DATA.chapters.push({
+ "number": 4,
+ "title": "Chương 4: Đưa app lên mạng",
+ "description": "Nhánh Git, .env và deploy",
+ "items": [
+  {
+   "id": "c4-bai-1",
+   "number": 1,
+   "type": "lesson",
+   "title": "Nhánh Git",
+   "description": "Sửa thử mà không hỏng bản chính.",
+   "game": "c4order",
+   "cmd": "git",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     "Nhánh Git là gì?",
+     "Một bản làm việc riêng",
+     "Sửa ở đó không đụng main.",
+     [
+      "Một file ảnh",
+      "Một bản làm việc riêng"
+     ]
+    ],
+    [
+     "Lệnh nào tạo nhánh mới?",
+     "git checkout -b ten-nhanh",
+     "-b là tạo nhánh rồi chuyển sang.",
+     [
+      "git checkout -b ten-nhanh",
+      "git delete"
+     ]
+    ],
+    [
+     "Commit để làm gì?",
+     "Lưu một mốc",
+     "Có mốc thì quay lại được.",
+     [
+      "Xoá lịch sử",
+      "Lưu một mốc"
+     ]
+    ],
+    [
+     "Khi nào merge vào main?",
+     "Khi đã chạy thử ổn",
+     "main nên luôn chạy được.",
+     [
+      "Khi đã chạy thử ổn",
+      "Ngay khi vừa sửa"
+     ]
+    ],
+    [
+     "main nên thế nào?",
+     "Luôn chạy được",
+     "Đó là bản chính.",
+     [
+      "Để thử nghiệm",
+      "Luôn chạy được"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c4-bai-2",
+   "number": 2,
+   "type": "lesson",
+   "title": "File .env",
+   "description": "Giữ bí mật ngoài code.",
+   "game": "c4party",
+   "cmd": "giu-key",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     ".env dùng để làm gì?",
+     "Cất thông tin bí mật",
+     "Tách khỏi code.",
+     [
+      "Trang trí web",
+      "Cất thông tin bí mật"
+     ]
+    ],
+    [
+     ".gitignore làm gì?",
+     "Bảo Git bỏ qua file",
+     "File ghi trong đó không bị đưa lên.",
+     [
+      "Bảo Git bỏ qua file",
+      "Xoá file"
+     ]
+    ],
+    [
+     "Lỡ lộ key thì sao?",
+     "Thu hồi, tạo key mới",
+     "Lịch sử Git vẫn còn key cũ.",
+     [
+      "Đổi tên file",
+      "Thu hồi, tạo key mới"
+     ]
+    ],
+    [
+     "Web chỉ có HTML/JS giấu được key không?",
+     "Không",
+     "Trình duyệt tải hết code về.",
+     [
+      "Không",
+      "Được"
+     ]
+    ],
+    [
+     "Có nên dán key vào khung chat AI?",
+     "Không nên",
+     "Coi như đã lộ cho bên ngoài.",
+     [
+      "Nên",
+      "Không nên"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c4-bai-3",
+   "number": 3,
+   "type": "lesson",
+   "title": "Deploy",
+   "description": "Đưa app lên mạng.",
+   "game": "c4todo",
+   "cmd": "dang-web",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     "Deploy là gì?",
+     "Đưa app lên mạng",
+     "Người khác mở được bằng link.",
+     [
+      "Xoá app",
+      "Đưa app lên mạng"
+     ]
+    ],
+    [
+     "Trước khi deploy làm gì?",
+     "Chạy thử",
+     "Lỗi trên máy thì lên mạng vẫn lỗi.",
+     [
+      "Chạy thử",
+      "Không cần gì"
+     ]
+    ],
+    [
+     "GitHub Pages hợp với gì?",
+     "Web HTML/CSS/JS thuần",
+     "Nó chỉ phát file tĩnh.",
+     [
+      "Máy chủ giữ bí mật",
+      "Web HTML/CSS/JS thuần"
+     ]
+    ],
+    [
+     "Deploy xong làm gì?",
+     "Mở link thử",
+     "Kiểm tra cả trên điện thoại.",
+     [
+      "Mở link thử",
+      "Đi ngủ"
+     ]
+    ],
+    [
+     "Repo công khai thì sao?",
+     "Ai cũng đọc được code",
+     "Soát bí mật trước khi đẩy.",
+     [
+      "Chỉ mình bạn xem",
+      "Ai cũng đọc được code"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c4-boss",
+   "number": 4,
+   "type": "boss",
+   "title": "Boss cuối chương 4",
+   "description": "Mở quán lên mạng cho an toàn.",
+   "rounds": [
+    [
+     "Muốn thử giao diện mới mà không hỏng bản đang chạy?",
+     "Tạo nhánh",
+     "Sửa thẳng main"
+    ],
+    [
+     "API key nên nằm ở đâu?",
+     ".env trên máy chủ",
+     "File JS của trang"
+    ],
+    [
+     "Lỡ lộ key?",
+     "Đổi key mới",
+     "Kệ nó"
+    ],
+    [
+     "Muốn bạn bè mở được app?",
+     "Deploy",
+     "Chỉ commit"
+    ]
+   ],
+   "intro": "Ngày khai trương, Boss Sập Tiệm tới. Mở quán cho an toàn.",
+   "win": "💥 Boss gục! Bạn đã biết đưa app lên mạng an toàn."
+  }
+ ]
+});
+{
+  const list = COURSE_DATA.chapters.find((c) => c.number === 4).items;
+  list.slice(0, 3).forEach((item, i) => {
+    const [term, what, why] = C4_INFO[i];
+    const [like, bad, good, tip] = C4_MORE[i];
+    item.content = `<h2>${term}</h2><p>${what}</p><h3>Hình dung trong quán</h3><p>${like}</p>
+<h3>Vì sao quan trọng?</h3><p>${why}</p><h3>Ví dụ</h3><p>❌ Chưa tốt: ${bad}</p><p>✅ Tốt hơn: ${good}</p>
+<h3>Mẹo nhớ</h3><p>${tip}</p><h2>Bài tập</h2><p>Bấm một dòng lệnh để trả lời. Đây là lệnh giả của trò chơi.</p><div id="scene" class="c2"></div>`;
+  });
+  list[3].content = `<p>Trả lời đúng 4 lượt để hạ boss.</p><div id="scene" class="c2"></div>`;
+}
+
+// Chương 5: Khi app bị lỗi
+Object.assign(C2_CHAT, {
+ "c5order": [
+  "Bấm nút Thêm thì web đứng im. Màn hình ghi: TypeError: Cannot read properties of null (app.js:12)",
+  [
+   [
+    "Lỗi nằm ở file nào?",
+    [
+     "app.js",
+     "index.html"
+    ],
+    0,
+    "Nhìn trong ngoặc ạ: tên file đứng đó."
+   ],
+   [
+    "Ở dòng số mấy?",
+    [
+     "Dòng 1",
+     "Dòng 12"
+    ],
+    1,
+    "Số sau dấu hai chấm là số dòng."
+   ],
+   [
+    "“null” ở đây gợi ý gì?",
+    [
+     "Code tìm một thứ mà không thấy",
+     "Máy hết pin"
+    ],
+    0,
+    "null nghĩa là không có gì ở đó."
+   ]
+  ],
+  "Đọc 3 thứ: lỗi gì, file nào, dòng nào."
+ ],
+ "c5party": [
+  "Mở Console để xem trình duyệt ghi gì.",
+  [
+   [
+    "Trên Windows, mở công cụ bằng phím nào?",
+    [
+     "F12",
+     "F5"
+    ],
+    0,
+    "F5 là tải lại trang."
+   ],
+   [
+    "Vào thẻ nào để xem lỗi?",
+    [
+     "Elements",
+     "Console"
+    ],
+    1,
+    "Elements để xem cấu trúc trang."
+   ],
+   [
+    "Thấy dòng chữ đỏ. Làm gì?",
+    [
+     "Đóng lại cho đỡ sợ",
+     "Chép nguyên văn dòng đó"
+    ],
+    1,
+    "Chữ đỏ là manh mối quý nhất."
+   ]
+  ],
+  "F12, vào Console, chép lỗi."
+ ],
+ "c5todo": [
+  "Tái hiện lỗi: làm lại cho lỗi xuất hiện lần nữa.",
+  [
+   [
+    "Đầu tiên làm gì?",
+    [
+     "Ghi lại các bước đã bấm",
+     "Sửa đại một chỗ"
+    ],
+    0,
+    "Chưa thấy lại lỗi thì sửa gì ạ?"
+   ],
+   [
+    "Lỗi chỉ hiện khi ô tiền để trống. Vậy ghi?",
+    [
+     "App hỏng",
+     "Để trống ô tiền, bấm Thêm thì đứng im"
+    ],
+    1,
+    "Cần bước cụ thể ạ."
+   ],
+   [
+    "Sau khi sửa?",
+    [
+     "Làm lại đúng các bước đó",
+     "Tin là xong"
+    ],
+    0,
+    "Phải thử lại mới biết."
+   ]
+  ],
+  "Làm lại được lỗi thì mới biết đã sửa được chưa."
+ ],
+ "c5plan": [
+  "Nhờ AI sửa lỗi. Báo sao cho nó khỏi đoán.",
+  [
+   [
+    "Câu báo lỗi nào tốt?",
+    [
+     "Nó hỏng rồi, sửa đi",
+     "Để trống ô tiền, bấm Thêm: đứng im. Mong hiện lời nhắc. Lỗi: (dán)"
+    ],
+    1,
+    "Em không biết hỏng gì ạ."
+   ],
+   [
+    "Dặn thêm điều gì?",
+    [
+     "Tìm nguyên nhân, chỉ sửa chỗ cần",
+     "Viết lại cả app cho chắc"
+    ],
+    0,
+    "Viết lại dễ sinh lỗi mới."
+   ],
+   [
+    "AI bảo đã sửa xong?",
+    [
+     "Commit ngay",
+     "Tự chạy thử rồi mới commit"
+    ],
+    1,
+    "Nói xong chưa chắc đã xong."
+   ]
+  ],
+  "Đã làm gì, mong gì, thấy gì, kèm dòng lỗi."
+ ]
+});
+const C5_INFO = [
+ [
+  "Dòng báo lỗi",
+  "Là lời máy tính kể nó kẹt ở đâu: loại lỗi, tên file và số dòng.",
+  "Đọc được nó thì khỏi mò cả dự án."
+ ],
+ [
+  "Console",
+  "Là bảng trong trình duyệt ghi lại lỗi và thông báo của trang. Mở bằng F12.",
+  "Nhiều lỗi không hiện lên trang, chỉ hiện ở đây."
+ ],
+ [
+  "Tái hiện lỗi",
+  "Là làm lại đúng các bước để lỗi xuất hiện lần nữa.",
+  "Không tái hiện được thì không chứng minh được đã sửa."
+ ],
+ [
+  "Báo lỗi cho AI",
+  "Là kể rõ: đã làm gì, mong thấy gì, thực tế thấy gì, kèm dòng lỗi.",
+  "AI không nhìn thấy màn hình của bạn nếu bạn không đưa."
+ ]
+];
+const C5_MORE = [
+ [
+  "Phiếu trả món ghi: bàn nào, món gì, sai chỗ nào.",
+  "Có lỗi gì đó màu đỏ.",
+  "TypeError ở app.js dòng 12.",
+  "Đọc từ tên file và số dòng."
+ ],
+ [
+  "Sổ ghi sự cố treo trong bếp.",
+  "Tải lại trang chục lần.",
+  "Mở F12, Console, chép dòng đỏ.",
+  "Chép nguyên văn, đừng kể lại theo trí nhớ."
+ ],
+ [
+  "Khách chê mặn: nấu lại đúng công thức đó để nếm.",
+  "Thỉnh thoảng nó hỏng.",
+  "Mở trang, để trống ô tiền, bấm Thêm.",
+  "Ghi từng bước như công thức."
+ ],
+ [
+  "Gọi thợ sửa bếp thì phải nói bếp bị gì.",
+  "Sửa lỗi đi.",
+  "Bấm Thêm khi ô trống thì đứng im, mong hiện lời nhắc.",
+  "Một lần sửa một lỗi."
+ ]
+];
+COURSE_DATA.chapters.push({
+ "number": 5,
+ "title": "Chương 5: Khi app bị lỗi",
+ "description": "Đọc lỗi, tái hiện và báo lỗi",
+ "items": [
+  {
+   "id": "c5-bai-1",
+   "number": 1,
+   "type": "lesson",
+   "title": "Đọc dòng báo lỗi",
+   "description": "Lỗi gì, file nào, dòng nào.",
+   "game": "c5order",
+   "cmd": "doc-loi",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     "app.js:12 nghĩa là gì?",
+     "File app.js, dòng 12",
+     "Số sau dấu hai chấm là dòng.",
+     [
+      "App có 12 lỗi",
+      "File app.js, dòng 12"
+     ]
+    ],
+    [
+     "“null” thường gợi ý gì?",
+     "Không tìm thấy thứ cần",
+     "null là không có gì.",
+     [
+      "Không tìm thấy thứ cần",
+      "Máy chậm"
+     ]
+    ],
+    [
+     "Đọc lỗi để làm gì?",
+     "Biết tìm ở đâu",
+     "Khỏi mò cả dự án.",
+     [
+      "Cho vui",
+      "Biết tìm ở đâu"
+     ]
+    ],
+    [
+     "Lỗi tiếng Anh khó hiểu thì?",
+     "Chép nguyên văn hỏi AI",
+     "Nguyên văn giữ đủ manh mối.",
+     [
+      "Chép nguyên văn hỏi AI",
+      "Bỏ qua"
+     ]
+    ],
+    [
+     "Lỗi có tên file và gì nữa?",
+     "Số dòng",
+     "Để tới đúng chỗ.",
+     [
+      "Giá tiền",
+      "Số dòng"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c5-bai-2",
+   "number": 2,
+   "type": "lesson",
+   "title": "Console",
+   "description": "Nơi trình duyệt ghi lỗi.",
+   "game": "c5party",
+   "cmd": "mo",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     "Phím mở công cụ trên Windows?",
+     "F12",
+     "F5 là tải lại.",
+     [
+      "F5",
+      "F12"
+     ]
+    ],
+    [
+     "Lỗi xem ở thẻ nào?",
+     "Console",
+     "Nơi ghi lỗi của trang.",
+     [
+      "Console",
+      "Elements"
+     ]
+    ],
+    [
+     "Chữ đỏ trong Console là gì?",
+     "Báo lỗi",
+     "Đó là manh mối.",
+     [
+      "Trang trí",
+      "Báo lỗi"
+     ]
+    ],
+    [
+     "Trang đứng im thì xem đâu?",
+     "Console",
+     "Nhiều lỗi không hiện ra trang.",
+     [
+      "Console",
+      "Thùng rác"
+     ]
+    ],
+    [
+     "Gửi lỗi cho AI thế nào?",
+     "Chép nguyên văn",
+     "Kể lại dễ sai.",
+     [
+      "Kể theo trí nhớ",
+      "Chép nguyên văn"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c5-bai-3",
+   "number": 3,
+   "type": "lesson",
+   "title": "Tái hiện lỗi",
+   "description": "Làm lại cho lỗi xuất hiện.",
+   "game": "c5todo",
+   "cmd": "thu-lai",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     "Tái hiện lỗi là gì?",
+     "Làm lại cho lỗi xuất hiện",
+     "Để thấy rõ lỗi.",
+     [
+      "Xoá lỗi",
+      "Làm lại cho lỗi xuất hiện"
+     ]
+    ],
+    [
+     "Nên ghi lại gì?",
+     "Các bước đã bấm",
+     "Ai làm theo cũng thấy lỗi.",
+     [
+      "Các bước đã bấm",
+      "Giờ ăn trưa"
+     ]
+    ],
+    [
+     "Sửa xong thì?",
+     "Làm lại đúng các bước",
+     "Hết lỗi mới là xong.",
+     [
+      "Tin luôn",
+      "Làm lại đúng các bước"
+     ]
+    ],
+    [
+     "Bước nào rõ hơn?",
+     "Để trống ô, bấm Thêm",
+     "Cụ thể, lặp lại được.",
+     [
+      "Để trống ô, bấm Thêm",
+      "App hỏng"
+     ]
+    ],
+    [
+     "Tái hiện trước hay sửa trước?",
+     "Tái hiện trước",
+     "Không thì không biết đã sửa chưa.",
+     [
+      "Sửa trước",
+      "Tái hiện trước"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c5-bai-4",
+   "number": 4,
+   "type": "lesson",
+   "title": "Báo lỗi cho AI",
+   "description": "Kể rõ để AI khỏi đoán.",
+   "game": "c5plan",
+   "cmd": "bao-loi",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     "Báo lỗi tốt gồm gì?",
+     "Đã làm, mong, thấy",
+     "AI khỏi phải đoán.",
+     [
+      "Chỉ chữ hỏng rồi",
+      "Đã làm, mong, thấy"
+     ]
+    ],
+    [
+     "Nên dặn AI gì?",
+     "Chỉ sửa chỗ cần",
+     "Tránh sinh lỗi mới.",
+     [
+      "Chỉ sửa chỗ cần",
+      "Viết lại hết"
+     ]
+    ],
+    [
+     "Một lần sửa mấy lỗi?",
+     "Một lỗi",
+     "Dễ kiểm tra.",
+     [
+      "Càng nhiều càng tốt",
+      "Một lỗi"
+     ]
+    ],
+    [
+     "AI bảo xong thì?",
+     "Tự chạy thử",
+     "Chứng minh nó chạy.",
+     [
+      "Tự chạy thử",
+      "Commit ngay"
+     ]
+    ],
+    [
+     "Commit khi nào?",
+     "Sau khi thử đúng",
+     "Mốc lưu nên là bản chạy được.",
+     [
+      "Trước khi thử",
+      "Sau khi thử đúng"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c5-boss",
+   "number": 5,
+   "type": "boss",
+   "title": "Boss cuối chương 5",
+   "description": "Bắt Bọ Chúa đúng quy trình.",
+   "rounds": [
+    [
+     "Lỗi ghi (app.js:12). Mở đâu?",
+     "app.js dòng 12",
+     "File bất kỳ"
+    ],
+    [
+     "Trang đứng im, không báo gì. Xem đâu?",
+     "Console (F12)",
+     "Tắt máy"
+    ],
+    [
+     "Trước khi sửa?",
+     "Tái hiện lỗi",
+     "Đoán rồi sửa"
+    ],
+    [
+     "Báo AI thế nào?",
+     "Kể bước làm, mong đợi, kết quả",
+     "Hỏng rồi!"
+    ]
+   ],
+   "intro": "Boss Bọ Chúa bò vào bếp. Bắt lỗi đúng quy trình.",
+   "win": "💥 Boss gục! Bạn đã biết bắt lỗi."
+  }
+ ]
+});
+{
+  const list = COURSE_DATA.chapters.find((c) => c.number === 5).items;
+  list.slice(0, 4).forEach((item, i) => {
+    const [term, what, why] = C5_INFO[i];
+    const [like, bad, good, tip] = C5_MORE[i];
+    item.content = `<h2>${term}</h2><p>${what}</p><h3>Hình dung trong quán</h3><p>${like}</p>
+<h3>Vì sao quan trọng?</h3><p>${why}</p><h3>Ví dụ</h3><p>❌ Chưa tốt: ${bad}</p><p>✅ Tốt hơn: ${good}</p>
+<h3>Mẹo nhớ</h3><p>${tip}</p><h2>Bài tập</h2><p>Bấm một dòng lệnh để trả lời. Đây là lệnh giả của trò chơi.</p><div id="scene" class="c2"></div>`;
+  });
+  list[4].content = `<p>Trả lời đúng 4 lượt để hạ boss.</p><div id="scene" class="c2"></div>`;
+}
+
 // Đảm bảo hoạt động tốt trong trình duyệt lẫn môi trường kiểm tra nếu cần
 if (typeof window !== "undefined") {
   window.COURSE_DATA = COURSE_DATA;

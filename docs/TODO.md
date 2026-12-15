@@ -16,10 +16,9 @@ Làm tuần tự. Mỗi task là một lát nhỏ chạy được. Làm phần g
 ## Các chương còn lại
 Làm từ trên xuống. Chủ dự án đã chọn làm Chương 7 trước; mục 4, 5, 6 ở trên tạm hoãn.
 
-- [ ] 16. Chương 7: Dùng AI miễn phí của Google để tự đánh giá sản phẩm (LÀM NGAY, chờ duyệt phương án). Không cần API key, không cần máy chủ.
-- [ ] 12. Chương 4: Đưa app lên mạng (chờ duyệt bản xem thử docs/xemthu/chuong4-xemthu.html). Bài: nhánh Git; .env; deploy GitHub Pages; Boss.
+- [x] 12. Chương 4: Đưa app lên mạng.
 - [ ] 13. Cho 1–2 người chưa biết code chơi thử, sửa chỗ họ kẹt.
-- [ ] 14. Chương 5: Khi app bị lỗi (đề xuất). Bài: đọc báo lỗi; Console F12; tái hiện lỗi; báo lỗi cho AI; Boss.
+- [x] 14. Chương 5: Khi app bị lỗi.
 - [ ] 15. Chương 6: Tự làm app ghi chi tiêu (đề xuất). Bài: ý tưởng và PRD; chia TODO; localStorage; deploy và xin góp ý; Boss.
 
 ### Mẫu và cách làm Chương 4–6
