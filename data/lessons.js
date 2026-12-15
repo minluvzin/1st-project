@@ -1696,6 +1696,476 @@ COURSE_DATA.chapters.push({
   list[4].content = `<p>Trả lời đúng 4 lượt để hạ boss.</p><div id="scene" class="c2"></div>`;
 }
 
+// Chương 6: Tự làm app đầu tiên
+Object.assign(C2_CHAT, {
+ "c6order": [
+  "Bạn muốn làm app đầu tiên. Bắt đầu từ ý tưởng.",
+  [
+   [
+    "Ý tưởng nào vừa sức?",
+    [
+     "Ghi chi tiêu của riêng mình",
+     "Mạng xã hội mới"
+    ],
+    0,
+    "Lớn quá, làm mãi không xong."
+   ],
+   [
+    "PRD ghi gì?",
+    [
+     "Màu nút thật đẹp",
+     "Cho ai, giải quyết gì, bản đầu có gì"
+    ],
+    1,
+    "Màu tính sau ạ."
+   ],
+   [
+    "Đăng nhập, biểu đồ thì sao?",
+    [
+     "Ghi vào mục để sau",
+     "Làm luôn"
+    ],
+    0,
+    "Bản đầu càng nhỏ càng dễ xong."
+   ]
+  ],
+  "Ý nhỏ, người dùng rõ, việc để sau ghi riêng."
+ ],
+ "c6party": [
+  "Chia việc và làm lát đầu tiên.",
+  [
+   [
+    "Lát đầu tiên là gì?",
+    [
+     "Làm hết giao diện",
+     "Thêm một khoản chi và thấy nó hiện ra"
+    ],
+    1,
+    "Giao diện đẹp mà chưa dùng được ạ."
+   ],
+   [
+    "Giao cho AI thế nào?",
+    [
+     "Đọc PRD, lập kế hoạch cho task 1, chờ tôi duyệt",
+     "Làm app đi"
+    ],
+    0,
+    "Em sẽ phải đoán đấy."
+   ],
+   [
+    "Chạy thử đúng rồi?",
+    [
+     "Làm tiếp 5 việc",
+     "Commit"
+    ],
+    1,
+    "Lưu mốc trước đã ạ."
+   ]
+  ],
+  "Một lát nhỏ chạy được, thử, rồi commit."
+ ],
+ "c6todo": [
+  "Tải lại trang thì các khoản chi biến mất!",
+  [
+   [
+    "Vì sao?",
+    [
+     "Dữ liệu mới chỉ nằm trong bộ nhớ tạm",
+     "Do mạng chậm"
+    ],
+    0,
+    "Tải lại là bộ nhớ tạm bị xoá ạ."
+   ],
+   [
+    "Lưu ở đâu cho đơn giản?",
+    [
+     "Chụp màn hình",
+     "localStorage"
+    ],
+    1,
+    "Ảnh thì app không đọc lại được."
+   ],
+   [
+    "Kiểm tra thế nào?",
+    [
+     "Thêm một khoản rồi tải lại trang",
+     "Nhìn code thấy ổn"
+    ],
+    0,
+    "Phải thử thật ạ."
+   ]
+  ],
+  "Lưu vào localStorage rồi tải lại để kiểm tra."
+ ],
+ "c6plan": [
+  "Đăng app và xin góp ý.",
+  [
+   [
+    "Trước khi đăng?",
+    [
+     "Soát không có key, mật khẩu",
+     "Đăng luôn"
+    ],
+    0,
+    "Repo công khai ai cũng đọc được."
+   ],
+   [
+    "Xin góp ý thế nào?",
+    [
+     "App tôi hay không?",
+     "Bạn thử ghi một khoản chi, tôi ngồi xem"
+    ],
+    1,
+    "Hỏi vậy ai cũng khen ạ."
+   ],
+   [
+    "Người thử nêu 6 ý. Làm gì?",
+    [
+     "Chọn 1 việc cản trở nhất",
+     "Làm cả 6"
+    ],
+    0,
+    "Sửa từng việc mới kiểm soát được."
+   ]
+  ],
+  "Đăng, nhìn người thật dùng, sửa một việc."
+ ]
+});
+const C6_INFO = [
+ [
+  "Ý tưởng và PRD",
+  "PRD là tờ ghi ngắn: app cho ai, giải quyết việc gì, bản đầu có gì.",
+  "Không chốt phạm vi thì app phình ra và bỏ dở."
+ ],
+ [
+  "Lát cắt nhỏ",
+  "Là một phần bé của app nhưng dùng được từ đầu đến cuối.",
+  "Thấy chạy sớm thì biết sai sớm."
+ ],
+ [
+  "localStorage",
+  "Là ngăn chứa nhỏ trong trình duyệt, tải lại trang vẫn còn.",
+  "Không lưu thì app ghi chi tiêu vô dụng. Lưu ý: đổi máy hoặc xoá dữ liệu trình duyệt là mất."
+ ],
+ [
+  "Đăng và góp ý",
+  "Đưa app lên mạng rồi nhìn người thật dùng nó.",
+  "Người khác kẹt ở chỗ bạn không ngờ tới."
+ ]
+];
+const C6_MORE = [
+ [
+  "Trước khi mở quán: bán món gì, cho ai.",
+  "App quản lý mọi thứ.",
+  "App ghi chi tiêu cho tôi: thêm khoản, xem tổng.",
+  "Bản đầu chỉ 2–3 việc."
+ ],
+ [
+  "Bán được một tô trước khi làm cả thực đơn.",
+  "Làm hết rồi mới chạy thử.",
+  "Thêm một khoản chi, thấy trong danh sách.",
+  "Mỗi lát xong thì commit."
+ ],
+ [
+  "Sổ ghi nợ để trong ngăn kéo, mai mở ra vẫn còn.",
+  "Để dữ liệu trong biến.",
+  "Lưu danh sách vào localStorage.",
+  "Đừng lưu mật khẩu ở đó."
+ ],
+ [
+  "Mời khách ăn thử rồi nhìn nét mặt.",
+  "Gửi link rồi thôi.",
+  "Ngồi xem họ dùng, ghi chỗ họ khựng lại.",
+  "Đừng giải thích hộ khi họ đang thử."
+ ]
+];
+const C6_PROMPTS = [
+ "Tôi muốn làm app [việc gì] cho [ai]. Hãy hỏi tôi từng câu cho đến khi rõ, rồi ghi vào docs/PRD.md. Tính năng chưa cần thì ghi vào mục Để sau.",
+ "Đọc docs/PRD.md. Chia thành các task nhỏ trong docs/TODO.md. Lập kế hoạch cho task 1 và chờ tôi duyệt trước khi viết code.",
+ "Danh sách khoản chi bị mất khi tải lại trang. Lưu nó vào localStorage, chỉ sửa chỗ cần, rồi chỉ tôi cách kiểm tra.",
+ "Kiểm tra dự án có key, mật khẩu hay file .env sắp bị đưa lên không. Sau đó hướng dẫn tôi đăng lên GitHub Pages từng bước."
+];
+COURSE_DATA.chapters.push({
+ "number": 6,
+ "title": "Chương 6: Tự làm app đầu tiên",
+ "description": "PRD, lát cắt nhỏ, lưu dữ liệu và đăng",
+ "items": [
+  {
+   "id": "c6-bai-1",
+   "number": 1,
+   "type": "lesson",
+   "title": "Ý tưởng và PRD",
+   "description": "Chốt ý nhỏ trước khi làm.",
+   "game": "c6order",
+   "cmd": "y-tuong",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     "PRD ghi gì?",
+     "Cho ai, giải quyết gì, bản đầu có gì",
+     "Ngắn và đủ để bắt đầu.",
+     [
+      "Chỉ màu sắc",
+      "Cho ai, giải quyết gì, bản đầu có gì"
+     ]
+    ],
+    [
+     "Bản đầu nên thế nào?",
+     "Nhỏ, 2–3 việc",
+     "Nhỏ thì dễ xong.",
+     [
+      "Nhỏ, 2–3 việc",
+      "Đầy đủ mọi tính năng"
+     ]
+    ],
+    [
+     "Tính năng chưa cần thì?",
+     "Ghi vào Để sau",
+     "Không mất ý, không phình app.",
+     [
+      "Làm luôn",
+      "Ghi vào Để sau"
+     ]
+    ],
+    [
+     "Ý tưởng nào vừa sức?",
+     "App ghi chi tiêu riêng",
+     "Người dùng là bạn nên dễ biết cần gì.",
+     [
+      "App ghi chi tiêu riêng",
+      "Mạng xã hội mới"
+     ]
+    ],
+    [
+     "Vì sao viết PRD trước?",
+     "Chốt phạm vi",
+     "Khỏi bỏ dở giữa chừng.",
+     [
+      "Cho đẹp hồ sơ",
+      "Chốt phạm vi"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c6-bai-2",
+   "number": 2,
+   "type": "lesson",
+   "title": "Lát cắt nhỏ",
+   "description": "Làm một phần dùng được trước.",
+   "game": "c6party",
+   "cmd": "lam",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     "Lát đầu tiên là gì?",
+     "Một phần nhỏ dùng được",
+     "Thấy chạy sớm thì biết sai sớm.",
+     [
+      "Cả giao diện",
+      "Một phần nhỏ dùng được"
+     ]
+    ],
+    [
+     "Giao task cho AI thế nào?",
+     "Lập kế hoạch, chờ duyệt",
+     "Bạn xem trước khi AI làm.",
+     [
+      "Lập kế hoạch, chờ duyệt",
+      "Làm hết đi"
+     ]
+    ],
+    [
+     "Chạy thử đúng rồi thì?",
+     "Commit",
+     "Có mốc để quay lại.",
+     [
+      "Làm tiếp ngay",
+      "Commit"
+     ]
+    ],
+    [
+     "Một lần nên làm mấy việc?",
+     "Một việc",
+     "Dễ kiểm tra.",
+     [
+      "Một việc",
+      "Năm việc"
+     ]
+    ],
+    [
+     "Task đầu của app ghi chi tiêu?",
+     "Thêm một khoản chi",
+     "Dùng được từ đầu đến cuối.",
+     [
+      "Vẽ biểu đồ",
+      "Thêm một khoản chi"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c6-bai-3",
+   "number": 3,
+   "type": "lesson",
+   "title": "localStorage",
+   "description": "Lưu dữ liệu trong trình duyệt.",
+   "game": "c6todo",
+   "cmd": "luu",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     "Vì sao tải lại là mất?",
+     "Dữ liệu chỉ ở bộ nhớ tạm",
+     "Biến mất khi trang tải lại.",
+     [
+      "Do mạng chậm",
+      "Dữ liệu chỉ ở bộ nhớ tạm"
+     ]
+    ],
+    [
+     "localStorage là gì?",
+     "Ngăn chứa trong trình duyệt",
+     "Tải lại vẫn còn.",
+     [
+      "Ngăn chứa trong trình duyệt",
+      "Một máy chủ"
+     ]
+    ],
+    [
+     "Kiểm tra lưu được chưa?",
+     "Thêm rồi tải lại trang",
+     "Thử thật mới chắc.",
+     [
+      "Đọc code",
+      "Thêm rồi tải lại trang"
+     ]
+    ],
+    [
+     "Có nên lưu mật khẩu ở đó?",
+     "Không",
+     "Ai dùng máy cũng đọc được.",
+     [
+      "Không",
+      "Có"
+     ]
+    ],
+    [
+     "Đổi sang máy khác thì sao?",
+     "Dữ liệu không đi theo",
+     "Nó chỉ nằm trong trình duyệt đó.",
+     [
+      "Vẫn còn nguyên",
+      "Dữ liệu không đi theo"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c6-bai-4",
+   "number": 4,
+   "type": "lesson",
+   "title": "Đăng và góp ý",
+   "description": "Cho người thật dùng thử.",
+   "game": "c6plan",
+   "cmd": "dang",
+   "quizTitle": "Câu hỏi ôn",
+   "quiz": [
+    [
+     "Trước khi đăng?",
+     "Soát key, mật khẩu",
+     "Repo công khai ai cũng đọc.",
+     [
+      "Đăng luôn",
+      "Soát key, mật khẩu"
+     ]
+    ],
+    [
+     "Xin góp ý hay nhất?",
+     "Xem họ dùng thử",
+     "Thấy chỗ họ khựng lại.",
+     [
+      "Xem họ dùng thử",
+      "Hỏi app có hay không"
+     ]
+    ],
+    [
+     "Người thử đang khựng, bạn?",
+     "Ngồi xem, ghi lại",
+     "Đừng giải thích hộ.",
+     [
+      "Chỉ hộ ngay",
+      "Ngồi xem, ghi lại"
+     ]
+    ],
+    [
+     "Được 6 góp ý thì?",
+     "Chọn 1 việc cản trở nhất",
+     "Sửa từng việc mới kiểm soát được.",
+     [
+      "Chọn 1 việc cản trở nhất",
+      "Làm cả 6"
+     ]
+    ],
+    [
+     "Đăng bằng gì cho web thuần?",
+     "GitHub Pages",
+     "Phát file tĩnh miễn phí.",
+     [
+      "Gửi file zip",
+      "GitHub Pages"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c6-boss",
+   "number": 5,
+   "type": "boss",
+   "title": "Boss cuối chương 6",
+   "description": "Đi hết vòng từ ý tưởng đến link chạy được.",
+   "rounds": [
+    [
+     "Bắt đầu từ đâu?",
+     "Viết PRD nhỏ",
+     "Viết code ngay"
+    ],
+    [
+     "Làm gì trước?",
+     "Một lát dùng được",
+     "Trang trí"
+    ],
+    [
+     "Tải lại mất dữ liệu?",
+     "Lưu localStorage",
+     "Dặn đừng tải lại"
+    ],
+    [
+     "App chạy rồi?",
+     "Đăng và xem người thật dùng",
+     "Cất trong máy"
+    ]
+   ],
+   "intro": "Boss Bỏ Dở tới. Đi hết vòng để hạ nó.",
+   "win": "💥 Boss gục! Bạn đã làm được app đầu tiên."
+  }
+ ]
+});
+{
+  const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const list = COURSE_DATA.chapters.find((c) => c.number === 6).items;
+  list.slice(0, 4).forEach((item, i) => {
+    const [term, what, why] = C6_INFO[i];
+    const [like, bad, good, tip] = C6_MORE[i];
+    item.content = `<h2>${term}</h2><p>${what}</p><h3>Hình dung trong quán</h3><p>${like}</p>
+<h3>Vì sao quan trọng?</h3><p>${why}</p><h3>Ví dụ</h3><p>❌ Chưa tốt: ${bad}</p><p>✅ Tốt hơn: ${good}</p>
+<h3>Mẹo nhớ</h3><p>${tip}</p>
+<h3>Câu lệnh mẫu</h3><pre class="c2-prompt">${esc(C6_PROMPTS[i])}</pre><button type="button" class="c2-copy">Sao chép câu lệnh</button>
+<h2>Bài tập</h2><p>Bấm một dòng lệnh để trả lời. Đây là lệnh giả của trò chơi.</p><div id="scene" class="c2"></div>`;
+  });
+  list[4].content = `<p>Trả lời đúng 4 lượt để hạ boss.</p><div id="scene" class="c2"></div>`;
+}
+
 // Đảm bảo hoạt động tốt trong trình duyệt lẫn môi trường kiểm tra nếu cần
 if (typeof window !== "undefined") {
   window.COURSE_DATA = COURSE_DATA;

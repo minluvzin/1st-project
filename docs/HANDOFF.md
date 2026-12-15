@@ -1,6 +1,6 @@
 # Trạng thái bàn giao (HANDOFF)
-- **Task / Phiếu việc đang làm:** Lập kế hoạch chi tiết và chuẩn bị nội dung cho Chương 4 (Đưa app lên mạng).
-- **Đã xong & đã kiểm chứng:** Hoàn thành Chương 1, Chương 2 và dữ liệu khung/nội dung Chương 3 (`c3-bai-1` API, `c3-bai-2` Agent, `c3-bai-3` Skill, `c3-bai-4` MCP, `c3-boss` Boss cuối chương 3) trong `data/lessons.js`; đã kiểm tra cú pháp JS bằng `node --check`.
-- **Đã thống nhất khung nội dung Chương 4:** Nhánh Git, .env, Deploy, Boss cuối.
-- **File vừa sửa & nhánh Git hiện tại:** `docs/HANDOFF.md` trên nhánh `main`.
-- **Bước tiếp theo cần làm ngay:** Tạo nhánh Git `feature/chapter4` và bắt đầu cập nhật dữ liệu bài học vào `data/lessons.js`.
+- **Task / Phiếu việc đang làm:** Chương 1–6 đã có trong code. Chưa có việc nào đang dở.
+- **Đã xong & đã kiểm chứng:** Chơi hết bài và Boss Chương 2–6 trên localhost, tiến độ lưu đúng, không lỗi JavaScript. Chương 7 đã bỏ.
+- **File vừa sửa & nhánh Git hiện tại:** `data/lessons.js` (khối Chương 6), `js/chapter2.js` (nút sao chép), `css/chapter2.css`, `docs/TODO.md`, nhánh `feature/chapter6`.
+- **Bước tiếp theo cần làm ngay:** Deploy bằng GitHub Pages (Bài 3 Chương 4 dạy cách làm), cho 1–2 người chưa biết code chơi thử, sửa chỗ họ kẹt. Khung chat AI thật tạm hoãn (TODO mục 4, 5, 6).
+- **Lưu ý:** PowerShell không dùng `&&`. Chương mới theo mẫu khối Chương 6 trong `data/lessons.js`; `js/lesson.js` đã nhận mã `c2-` đến `c9-`.

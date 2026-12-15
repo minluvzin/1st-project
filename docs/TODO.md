@@ -19,7 +19,7 @@ Làm từ trên xuống. Chủ dự án đã chọn làm Chương 7 trước; m�
 - [x] 12. Chương 4: Đưa app lên mạng.
 - [ ] 13. Cho 1–2 người chưa biết code chơi thử, sửa chỗ họ kẹt.
 - [x] 14. Chương 5: Khi app bị lỗi.
-- [ ] 15. Chương 6: Tự làm app ghi chi tiêu (đề xuất). Bài: ý tưởng và PRD; chia TODO; localStorage; deploy và xin góp ý; Boss.
+- [x] 15. Chương 6: Tự làm app đầu tiên.
 
 ### Mẫu và cách làm Chương 4–6
 - Mỗi bài: giải thích chi tiết (ví dụ quán, vì sao quan trọng, ví dụ tốt/chưa tốt), bài tập PowerShell kiểu pixel, 5 câu ôn. Boss pixel 4 lượt, 3 mạng.

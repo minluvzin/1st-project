@@ -60,6 +60,12 @@ function boss(root,onWin){
   next();
 }
 
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest(".c2-copy");
+  if (!b) return;
+  try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); b.textContent = "Đã chép"; }
+  catch { b.textContent = "Hãy bôi đen rồi chép tay"; }
+});
 window.renderC2 = (lesson, root, onWin) => {
   LESSON = lesson;
   PLAY = lesson.type === "boss" ? () => boss(root, onWin) : () => chat(root, C2_CHAT[lesson.game], lesson.cmd);
