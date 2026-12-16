@@ -36,6 +36,19 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (placeholderEl) {
       placeholderEl.textContent = currentLesson.placeholder;
     }
+
+    // Thêm nút "Bài tiếp theo" ở cuối trang nếu chưa phải bài cuối cùng
+    const allItems = COURSE_DATA.chapters.flatMap((c) => c.items);
+    const currentIdx = allItems.findIndex((item) => item.id === currentLesson.id);
+    const nextItem = currentIdx >= 0 && currentIdx < allItems.length - 1 ? allItems[currentIdx + 1] : null;
+    const footerEl = document.querySelector(".lesson-footer");
+    if (nextItem && footerEl) {
+      const nextLink = document.createElement("a");
+      nextLink.href = `lesson.html?id=${encodeURIComponent(nextItem.id)}`;
+      nextLink.className = "btn-next";
+      nextLink.textContent = `Bài tiếp: ${nextItem.title} →`;
+      footerEl.appendChild(nextLink);
+    }
   } else {
     // Trường hợp không tìm thấy bài học theo id
     document.title = `Không tìm thấy bài học - ${COURSE_DATA.courseTitle}`;

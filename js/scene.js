@@ -2,14 +2,14 @@
 function renderRestaurantScene(root){
 root.classList.add("rs");
 root.innerHTML=`<div class="stories" id="stories"></div>
+<div class="info">
+<div id="info" aria-live="polite">Chọn một câu chuyện, rồi bấm Bước tiếp.</div>
+<div class="nav"><button id="prev">Quay lại</button><button id="next">Bước tiếp</button></div>
+</div>
 <div id="stage">
 <div class="box home"><span>🏠 Nhà chủ quán (nơi chuẩn bị)</span><div class="box "><span>Bàn làm việc</span><i data-k="grill"></i><i data-k="plan"></i><i data-k="anti"></i></div><div class="box "><i data-k="local"></i><i data-k="branch"></i><i data-k="merge"></i></div><div class="box "><i data-k="repo"></i><div class="box "><span>Ngăn thư mục</span><i data-k="folder"></i><i data-k="prd"></i><i data-k="readme"></i><i data-k="claude"></i><i data-k="md"></i><i data-k="list"></i><i data-k="ignore"></i></div></div><i data-k="env"></i></div>
 <div class="box street"><span>🛣️ Ngoài phố</span><i data-k="git"></i><i data-k="lib"></i><i data-k="deploy"></i><i data-k="native"></i></div>
 <div class="box "><span>🍜 Nhà hàng</span><div class="box kitchen"><i data-k="be"></i><i data-k="skill"></i><i data-k="term"></i><i data-k="mcp"></i><i data-k="comp"></i><div class="box "><i data-k="db"></i><i data-k="crud"></i></div></div><i data-k="api"></i><div class="box hall"><span>Sảnh khách = Frontend</span><i data-k="fe"></i><i data-k="resp"></i><i data-k="bug"></i></div></div>
-</div>
-<div class="info">
-<div id="info" aria-live="polite">Chọn một câu chuyện, rồi bấm Bước tiếp.</div>
-<div class="nav"><button id="prev">Quay lại</button><button id="next">Bước tiếp</button></div>
 </div>
 `;
 const $=id=>root.querySelector("#"+id),stage=$("stage");
@@ -44,7 +44,7 @@ const place=(k,id)=>{
   for(const j in spot){
     const n=used[spot[j]]=(used[spot[j]]??-1)+1;
     const t=objs[spot[j]].getBoundingClientRect();
-    actors[j].style.left=t.right-o.left-n*42+"px";actors[j].style.top=t.top-o.top+8+"px";
+    actors[j].style.left=t.right-o.left-n*54-4+"px";actors[j].style.top=t.top-o.top-6+"px";
   }
 };
 new ResizeObserver(()=>{for(const k in spot)place(k,spot[k])}).observe(stage);

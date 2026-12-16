@@ -26,13 +26,14 @@ const COURSE_DATA = {
           ["Lưu đơn hàng để ngày mai xem lại","Backend","Lưu dữ liệu là việc phía sau."]
         ],
         content: `
-<p>Đi ăn phở, bạn ngồi ở sảnh, gọi món, rồi chờ. Bạn không cần vào bếp. Trang web cũng chia như vậy.</p>
+<h2>Frontend, Backend và API là gì?</h2>
+<ul><li><b>Frontend</b>: phần giao diện của trang web mà người dùng nhìn thấy và bấm vào (chữ, nút, ô nhập).</li>
+<li><b>Backend</b>: phần chạy phía sau trên máy chủ, nhận yêu cầu, kiểm tra và xử lý dữ liệu.</li>
+<li><b>API</b>: cầu nối để Frontend gửi yêu cầu sang Backend và nhận kết quả trả về.</li></ul>
+<h3>Hình dung trong nhà hàng</h3>
+<p><b>Frontend</b> là sảnh khách ngồi xem thực đơn và gọi món. <b>Backend</b> là căn bếp nấu món phía sau. <b>API</b> là cửa đưa phiếu gọi món từ sảnh vào bếp và mang đĩa ăn ra.</p>
 <h2>Xem một lần gọi món</h2><p>Bấm “Bước tiếp” và để ý khu nào sáng lên. Bạn cũng có thể bấm vào bàn, phiếu và quầy bếp.</p>
 <div id="scene"></div>
-<h2>Ba từ cần nhớ</h2>
-<ul><li><b>Frontend</b> (sảnh): phần bạn nhìn thấy và bấm được, như chữ, nút, ô nhập.</li>
-<li><b>Backend</b> (bếp): phần chạy phía sau, nhận yêu cầu, xử lý, lưu dữ liệu.</li>
-<li><b>API</b> (cửa gọi món): đường để hai bên gửi yêu cầu và trả kết quả.</li></ul>
 <h2>Ví dụ: đăng nhập</h2>
 <p>Ô mật khẩu và nút “Đăng nhập” là Frontend. Kiểm tra mật khẩu đúng hay sai là Backend. Mật khẩu đi và câu trả lời về qua API.</p>
 <h2>Dùng khi giao việc cho AI</h2>
@@ -55,8 +56,11 @@ const COURSE_DATA = {
           ["Đang chạy thử mà đóng PowerShell thì sao?","Trang không vào được nữa","",["Trang vẫn chạy","Trang không vào được nữa"]]
         ],
         content: `
-<p><b>Terminal</b> là cửa sổ để bạn gõ lệnh, bảo máy tính làm việc. Trên Windows, bạn dùng PowerShell.</p>
-<p><b>Localhost</b> là trang web chạy thử ngay trên máy bạn, người ngoài chưa vào được. Giống nấu thử ở nhà trước khi mở quán.</p>
+<h2>Terminal và Localhost là gì?</h2>
+<ul><li><b>Terminal</b>: cửa sổ gõ lệnh bằng chữ để ra lệnh trực tiếp cho máy tính (trên Windows dùng PowerShell).</li>
+<li><b>Localhost</b>: địa chỉ chạy thử trang web ngay trên máy của bạn; chỉ máy bạn xem được, người ngoài chưa vào được.</li></ul>
+<h3>Hình dung trong nhà hàng</h3>
+<p><b>Terminal</b> là chiếc loa gọi thẳng vào bếp để ra lệnh. <b>Localhost</b> giống như nấu thử món mới trong bếp nhà mình trước khi mở cửa bán cho khách ngoài phố.</p>
 <h2>Chạy thử một trang web</h2><p>Bấm lần lượt từng lệnh, không cần gõ.</p>
 <div id="scene"></div>
 <h2>Lỗi hay gặp</h2><ul><li>Đứng sai thư mục thì trang báo 404 hoặc hiện không đúng dự án.</li><li>Đóng cửa sổ PowerShell thì máy chủ tắt theo, trang không vào được nữa.</li></ul>
@@ -75,7 +79,7 @@ const COURSE_DATA = {
           ["Repo là gì?","Thư mục dự án có lịch sử","",["Một trang web","Thư mục dự án có lịch sử","Một lỗi"]],
           ["Thứ gì không nên đưa lên GitHub?","Mật khẩu","",["File index.html","Mật khẩu","File README"]]
         ],
-        content: "<p><b>Repo</b> là thư mục dự án có ghi lại lịch sử chỉnh sửa. <b>GitHub</b> là nơi giữ một bản repo trên mạng. Công cụ ghi lịch sử tên là <b>Git</b>.</p>\n<h2>Bốn lệnh hay dùng</h2><ul><li><code>git status</code>: xem file nào vừa thay đổi.</li><li><code>git add ten-file</code>: chọn file muốn lưu.</li><li><code>git commit -m \"ghi chú\"</code>: lưu một mốc trên máy.</li><li><code>git push</code>: đẩy các mốc đã lưu lên GitHub.</li></ul>\n<p>Commit giống lưu màn trong trò chơi: làm hỏng thì còn mốc để quay về.</p><h2>Lưu ý</h2><p>Không đưa mật khẩu hay mã bí mật (API key) lên GitHub.</p>"
+        content: "<h2>Repo, Git và GitHub là gì?</h2><ul><li><b>Repo</b>: thư mục dự án có ghi lại lịch sử mọi lần chỉnh sửa.</li><li><b>Git</b>: công cụ lưu và quản lý lịch sử đó trên máy của bạn.</li><li><b>GitHub</b>: dịch vụ giữ một bản sao repo trên mạng để cất giữ hoặc chia sẻ.</li></ul><h3>Hình dung trong nhà hàng</h3><p><b>Repo</b> là cuốn sổ công thức chính của quán ghi lại từng lần sửa món. <b>Commit</b> là đóng dấu lưu lại một phiên bản an toàn, còn <b>GitHub</b> là bản sao lưu cất ở kho chung trên phố.</p>\n<h2>Bốn lệnh hay dùng</h2><ul><li><code>git status</code>: xem file nào vừa thay đổi.</li><li><code>git add ten-file</code>: chọn file muốn lưu.</li><li><code>git commit -m \"ghi chú\"</code>: lưu một mốc trên máy.</li><li><code>git push</code>: đẩy các mốc đã lưu lên GitHub.</li></ul>\n<h2>Lưu ý</h2><p>Không đưa mật khẩu hay mã bí mật (API key) lên GitHub.</p>"
       },
       {
         id: "bai-4",
@@ -90,11 +94,31 @@ const COURSE_DATA = {
           ["Sửa xong thì làm gì?","Thử lại đúng thao tác cũ","",["Báo xong luôn","Thử lại đúng thao tác cũ"]],
           ["Dòng báo lỗi màu đỏ thì nên làm gì?","Chép lại gửi cho người giúp","",["Đóng cửa sổ","Chép lại gửi cho người giúp"]]
         ],
-        content: "<p><b>Bug</b> là lỗi: phần mềm làm khác với điều bạn muốn. Ai làm phần mềm cũng gặp.</p>\n<h2>Gặp lỗi thì làm gì?</h2><ul><li>Làm lại để thấy lỗi xảy ra lần nữa.</li><li>Đọc dòng báo lỗi và chụp màn hình.</li><li>Tìm nguyên nhân rồi mới sửa.</li><li>Sửa xong, thử lại đúng thao tác cũ.</li></ul>\n<h2>Cách báo lỗi cho AI</h2><p>Nói đủ 3 ý: <b>bạn đã làm gì</b>, <b>bạn mong thấy gì</b>, <b>thực tế thấy gì</b>.</p><p>Ví dụ: “Tôi bấm Bài 1. Tôi mong thấy bài học. Trang lại báo 404.”</p>"
+        content: "<h2>Bug là gì?</h2><p><b>Bug</b> là lỗi phần mềm: chương trình chạy sai hoặc làm khác với điều bạn muốn. Ai làm phần mềm cũng gặp.</p><h3>Hình dung trong nhà hàng</h3><p><b>Bug</b> giống như khách gọi bát phở nhưng bếp lại bưng ra đĩa bún chả — có trục trặc ở khâu tiếp nhận hoặc chế biến.</p>\n<h2>Gặp lỗi thì làm gì?</h2><ul><li>Làm lại để thấy lỗi xảy ra lần nữa.</li><li>Đọc dòng báo lỗi và chụp màn hình.</li><li>Tìm nguyên nhân rồi mới sửa.</li><li>Sửa xong, thử lại đúng thao tác cũ.</li></ul>\n<h2>Cách báo lỗi cho AI</h2><p>Nói đủ 3 ý: <b>bạn đã làm gì</b>, <b>bạn mong thấy gì</b>, <b>thực tế thấy gì</b>.</p><p>Ví dụ: “Tôi bấm Bài 1. Tôi mong thấy bài học. Trang lại báo 404.”</p>"
+      },
+      {
+        id: "bai-database",
+        number: 5,
+        title: "Database (Kho dữ liệu)",
+        type: "lesson",
+        description: "Nơi cất giữ thông tin lâu dài để tắt máy mở lại vẫn còn.",
+        quizTitle: "Bài tập nhỏ",
+        quiz: [
+          ["Trong quán ăn, Database giống với khu vực nào?","Kho nguyên liệu và sổ ghi chép","",["Bảng hiệu ngoài cửa","Kho nguyên liệu và sổ ghi chép","Cửa gọi món"]],
+          ["Dữ liệu lưu trong Database có mất khi tắt máy chủ không?","Không, vẫn được giữ lại","",["Có, mất hết ngay","Không, vẫn được giữ lại"]],
+          ["Thứ nào sau đây nên lưu vào Database?","Danh sách đơn hàng của khách","",["Màu nền của nút bấm","Danh sách đơn hàng của khách"]],
+          ["Khi giao việc cần lưu bài viết của người dùng, bạn nhắc AI chú ý phần nào?","Database (và Backend)","",["Chỉ cần sửa Frontend","Database (và Backend)"]]
+        ],
+        content: `<h2>Database là gì?</h2>
+<p><b>Database</b> (cơ sở dữ liệu) là nơi lưu trữ dữ liệu lâu dài của phần mềm (tài khoản, đơn hàng, bài viết) để tắt máy mở lại vẫn còn, không bị mất như bộ nhớ tạm (RAM).</p>
+<h3>Hình dung trong nhà hàng</h3>
+<p><b>Database</b> là phòng kho nguyên liệu và cuốn sổ ghi chép của quán: nơi cất giữ mọi thứ lâu dài, khác với tờ giấy nháp dùng xong là bỏ.</p>
+<h2>Dùng khi giao việc cho AI</h2>
+<p>Nếu trang web chỉ xem tĩnh thì chưa cần Database. Nhưng khi muốn <b>“lưu lại để lần sau mở ra vẫn thấy”</b> (như danh sách việc cần làm, điểm số, đơn hàng), hãy nói rõ với AI để thiết kế chỗ lưu dữ liệu phù hợp.</p>`
       },
       {
         id: "bai-5",
-        number: 5,
+        number: 6,
         title: "Thực hành tổng hợp",
         type: "lesson",
         description: "Ôn tập và kết nối các khái niệm đã học để sẵn sàng chiến boss.",
@@ -104,13 +128,13 @@ const COURSE_DATA = {
           ["Lệnh nào bật máy chủ chạy thử?","npx serve . -l 3000","",["git push","npx serve . -l 3000","cd"]],
           ["Muốn đẩy mốc đã lưu lên GitHub?","git push","",["git push","git status"]],
           ["Trang báo 404 khi chạy thử, nên kiểm tra gì trước?","Địa chỉ và thư mục đang đứng","",["Màu nền","Địa chỉ và thư mục đang đứng"]],
-          ["Bạn bè có mở được localhost trên máy bạn từ nhà họ không?","Không","",["Có","Không"]]
+          ["Muốn dữ liệu khách đặt hàng không bị mất khi tắt web, cần lưu ở đâu?","Database","",["Frontend","Database","Terminal"]]
         ],
-        content: "<p>Ôn nhanh trước khi đấu boss.</p><ul><li><b>Frontend</b> là phần nhìn thấy, <b>Backend</b> xử lý phía sau, <b>API</b> nối hai bên.</li><li><b>Terminal</b> để gõ lệnh, <b>localhost</b> để chạy thử trên máy.</li><li><b>Repo</b> giữ dự án và lịch sử, <b>GitHub</b> giữ bản trên mạng.</li><li><b>Bug</b>: làm lại, tìm nguyên nhân, sửa, thử lại.</li></ul>"
+        content: "<p>Ôn nhanh trước khi đấu boss.</p><ul><li><b>Frontend</b> là phần nhìn thấy, <b>Backend</b> xử lý phía sau, <b>API</b> nối hai bên, <b>Database</b> cất dữ liệu lâu dài.</li><li><b>Terminal</b> để gõ lệnh, <b>localhost</b> để chạy thử trên máy.</li><li><b>Repo</b> giữ dự án và lịch sử, <b>GitHub</b> giữ bản trên mạng.</li><li><b>Bug</b>: làm lại, tìm nguyên nhân, sửa, thử lại.</li></ul>"
       },
       {
         id: "boss-1",
-        number: 6,
+        number: 7,
         title: "Boss cuối chương 1",
         type: "boss",
         description: "Thử thách lớn: Tạo trang web hoàn chỉnh đầu tiên và chạy trên localhost.",

@@ -1,0 +1,1 @@
+Kiểm tra trạng thái git và những thay đổi vừa làm trong dự án. Cập nhật file `docs/HANDOFF.md` theo đúng 4 mục có sẵn thật ngắn gọn (dưới 20 dòng). Ghi rõ tên file, hàm đang sửa và bước tiếp theo cần chạy để agent sau làm tiếp được ngay.

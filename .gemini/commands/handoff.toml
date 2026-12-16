@@ -1,0 +1,11 @@
+description = "Tóm tắt tiến độ hiện tại và cập nhật file docs/HANDOFF.md để bàn giao sang AI khác."
+prompt = """
+Hãy kiểm tra trạng thái git hiện tại và các thay đổi vừa thực hiện trong dự án.
+Cập nhật lại file `docs/HANDOFF.md` thật ngắn gọn (dưới 20 dòng) theo đúng 4 mục:
+- Task / Phiếu việc đang làm:
+- Đã xong & đã kiểm chứng:
+- File vừa sửa & nhánh Git hiện tại:
+- Bước tiếp theo cần làm ngay:
+
+Ghi rõ tên file, vị trí/hàm đang sửa và lưu ý môi trường (như PowerShell không dùng `&&`) để AI tiếp theo làm tiếp được ngay. Nếu người dùng có ghi chú thêm: {{args}}
+"""

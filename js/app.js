@@ -103,28 +103,32 @@ document.addEventListener("DOMContentLoaded", () => {
     lists.push(section.querySelector("nav"));
   });
 
-  items.forEach((item) => {
-    const isCompleted = completedIds.includes(item.id);
-    const isBoss = item.type === "boss";
+  COURSE_DATA.chapters.forEach((c, idx) => {
+    const listEl = lists[idx];
+    c.items.forEach((item) => {
+      const isCompleted = completedIds.includes(item.id);
+      const isBoss = item.type === "boss";
 
-    const card = document.createElement("a");
-    card.href = `lesson.html?id=${encodeURIComponent(item.id)}`;
-    card.className = `item-card ${isBoss ? "is-boss" : ""}`;
+      const card = document.createElement("a");
+      card.href = `lesson.html?id=${encodeURIComponent(item.id)}`;
+      card.className = `item-card${isBoss ? " is-boss" : ""}${isCompleted ? " is-done" : ""}`;
 
-    card.innerHTML = `
-      <div class="item-index" aria-label="Mục số ${item.number}">
-        ${item.number}
-      </div>
-      <div class="item-info">
-        <div class="item-title-row">
-          <span class="item-title">${escapeHtml(item.title)}</span>
-          ${isBoss ? '<span class="item-tag-boss">Boss</span>' : ""}
+      card.innerHTML = `
+        <div class="item-index" aria-label="Mục số ${item.number}">
+          ${isCompleted ? "✓" : item.number}
         </div>
-        <div class="item-desc">${escapeHtml(item.description)}</div>
-      </div>
-      <span class="item-arrow" aria-hidden="true">→</span>
-    `;
+        <div class="item-info">
+          <div class="item-title-row">
+            <span class="item-title">${escapeHtml(item.title)}</span>
+            ${isBoss ? '<span class="item-tag-boss">Boss</span>' : ""}
+            ${isCompleted ? '<span class="item-tag-done">Đã xong</span>' : ""}
+          </div>
+          <div class="item-desc">${escapeHtml(item.description)}</div>
+        </div>
+        <span class="item-arrow" aria-hidden="true">→</span>
+      `;
 
-    lists[COURSE_DATA.chapters.findIndex((c) => c.items.includes(item))].appendChild(card);
+      listEl.appendChild(card);
+    });
   });
 });
