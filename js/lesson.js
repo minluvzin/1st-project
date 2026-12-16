@@ -89,7 +89,7 @@ function showContent(lesson, box) {
   box.innerHTML = lesson.content + '<button id="done">Đã hiểu</button><p id="note" aria-live="polite"></p>';
   const scenes = { "bai-1": renderLessonScene, "bai-2": renderTerminal };
   scenes[lesson.id]?.(box.querySelector("#scene"));
-  if (c2) renderC2(lesson, box.querySelector("#scene"));
+  if (lesson.game) renderC2(lesson, box.querySelector("#scene"));
   if (lesson.quiz) renderQuiz(lesson, box.querySelector("#done"));
 
   const btn = box.querySelector("#done");

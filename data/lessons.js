@@ -71,6 +71,8 @@ const COURSE_DATA = {
         number: 3,
         title: "Repo và GitHub",
         type: "lesson",
+        game: "c1repo",
+        cmd: "git",
         description: "Nơi lưu trữ mã nguồn và quản lý lịch sử các lần chỉnh sửa.",
         quizTitle: "Bài tập nhỏ",
         quiz: [
@@ -79,13 +81,15 @@ const COURSE_DATA = {
           ["Repo là gì?","Thư mục dự án có lịch sử","",["Một trang web","Thư mục dự án có lịch sử","Một lỗi"]],
           ["Thứ gì không nên đưa lên GitHub?","Mật khẩu","",["File index.html","Mật khẩu","File README"]]
         ],
-        content: "<h2>Repo, Git và GitHub là gì?</h2><ul><li><b>Repo</b>: thư mục dự án có ghi lại lịch sử mọi lần chỉnh sửa.</li><li><b>Git</b>: công cụ lưu và quản lý lịch sử đó trên máy của bạn.</li><li><b>GitHub</b>: dịch vụ giữ một bản sao repo trên mạng để cất giữ hoặc chia sẻ.</li></ul><h3>Hình dung trong nhà hàng</h3><p><b>Repo</b> là cuốn sổ công thức chính của quán ghi lại từng lần sửa món. <b>Commit</b> là đóng dấu lưu lại một phiên bản an toàn, còn <b>GitHub</b> là bản sao lưu cất ở kho chung trên phố.</p>\n<h2>Bốn lệnh hay dùng</h2><ul><li><code>git status</code>: xem file nào vừa thay đổi.</li><li><code>git add ten-file</code>: chọn file muốn lưu.</li><li><code>git commit -m \"ghi chú\"</code>: lưu một mốc trên máy.</li><li><code>git push</code>: đẩy các mốc đã lưu lên GitHub.</li></ul>\n<h2>Lưu ý</h2><p>Không đưa mật khẩu hay mã bí mật (API key) lên GitHub.</p>"
+        content: "<h2>Repo, Git và GitHub là gì?</h2><ul><li><b>Repo</b>: thư mục dự án có ghi lại lịch sử mọi lần chỉnh sửa.</li><li><b>Git</b>: công cụ lưu và quản lý lịch sử đó trên máy của bạn.</li><li><b>GitHub</b>: dịch vụ giữ một bản sao repo trên mạng để cất giữ hoặc chia sẻ.</li></ul><h3>Hình dung trong nhà hàng</h3><p><b>Repo</b> là cuốn sổ công thức chính của quán ghi lại từng lần sửa món. <b>Commit</b> là đóng dấu lưu lại một phiên bản an toàn, còn <b>GitHub</b> là bản sao lưu cất ở kho chung trên phố.</p>\n<h2>Bốn lệnh hay dùng</h2><ul><li><code>git status</code>: xem file nào vừa thay đổi.</li><li><code>git add ten-file</code>: chọn file muốn lưu.</li><li><code>git commit -m \"ghi chú\"</code>: lưu một mốc trên máy.</li><li><code>git push</code>: đẩy các mốc đã lưu lên GitHub.</li></ul>\n<h2>Lưu ý</h2><p>Không đưa mật khẩu hay mã bí mật (API key) lên GitHub.</p><h2>Bài tập PowerShell</h2><p>Bấm một dòng lệnh để trả lời. Đây là lệnh giả của trò chơi.</p><div id=\"scene\" class=\"c2\"></div>"
       },
       {
         id: "bai-4",
         number: 4,
         title: "Bug",
         type: "lesson",
+        game: "c1bug",
+        cmd: "debug",
         description: "Lỗi phần mềm là gì và cách tư duy đúng khi gặp lỗi.",
         quizTitle: "Bài tập nhỏ",
         quiz: [
@@ -94,7 +98,7 @@ const COURSE_DATA = {
           ["Sửa xong thì làm gì?","Thử lại đúng thao tác cũ","",["Báo xong luôn","Thử lại đúng thao tác cũ"]],
           ["Dòng báo lỗi màu đỏ thì nên làm gì?","Chép lại gửi cho người giúp","",["Đóng cửa sổ","Chép lại gửi cho người giúp"]]
         ],
-        content: "<h2>Bug là gì?</h2><p><b>Bug</b> là lỗi phần mềm: chương trình chạy sai hoặc làm khác với điều bạn muốn. Ai làm phần mềm cũng gặp.</p><h3>Hình dung trong nhà hàng</h3><p><b>Bug</b> giống như khách gọi bát phở nhưng bếp lại bưng ra đĩa bún chả — có trục trặc ở khâu tiếp nhận hoặc chế biến.</p>\n<h2>Gặp lỗi thì làm gì?</h2><ul><li>Làm lại để thấy lỗi xảy ra lần nữa.</li><li>Đọc dòng báo lỗi và chụp màn hình.</li><li>Tìm nguyên nhân rồi mới sửa.</li><li>Sửa xong, thử lại đúng thao tác cũ.</li></ul>\n<h2>Cách báo lỗi cho AI</h2><p>Nói đủ 3 ý: <b>bạn đã làm gì</b>, <b>bạn mong thấy gì</b>, <b>thực tế thấy gì</b>.</p><p>Ví dụ: “Tôi bấm Bài 1. Tôi mong thấy bài học. Trang lại báo 404.”</p>"
+        content: "<h2>Bug là gì?</h2><p><b>Bug</b> là lỗi phần mềm: chương trình chạy sai hoặc làm khác với điều bạn muốn. Ai làm phần mềm cũng gặp.</p><h3>Hình dung trong nhà hàng</h3><p><b>Bug</b> giống như khách gọi bát phở nhưng bếp lại bưng ra đĩa bún chả — có trục trặc ở khâu tiếp nhận hoặc chế biến.</p>\n<h2>Gặp lỗi thì làm gì?</h2><ul><li>Làm lại để thấy lỗi xảy ra lần nữa.</li><li>Đọc dòng báo lỗi và chụp màn hình.</li><li>Tìm nguyên nhân rồi mới sửa.</li><li>Sửa xong, thử lại đúng thao tác cũ.</li></ul>\n<h2>Cách báo lỗi cho AI</h2><p>Nói đủ 3 ý: <b>bạn đã làm gì</b>, <b>bạn mong thấy gì</b>, <b>thực tế thấy gì</b>.</p><p>Ví dụ: “Tôi bấm Bài 1. Tôi mong thấy bài học. Trang lại báo 404.”</p><h2>Bài tập PowerShell</h2><p>Bấm một dòng lệnh để trả lời. Đây là lệnh giả của trò chơi.</p><div id=\"scene\" class=\"c2\"></div>"
       },
       {
         id: "bai-database",
@@ -121,6 +125,8 @@ const COURSE_DATA = {
         number: 6,
         title: "Thực hành tổng hợp",
         type: "lesson",
+        game: "c1review",
+        cmd: "vibecode",
         description: "Ôn tập và kết nối các khái niệm đã học để sẵn sàng chiến boss.",
         quizTitle: "Bài tập nhỏ",
         quiz: [
@@ -130,7 +136,7 @@ const COURSE_DATA = {
           ["Trang báo 404 khi chạy thử, nên kiểm tra gì trước?","Địa chỉ và thư mục đang đứng","",["Màu nền","Địa chỉ và thư mục đang đứng"]],
           ["Muốn dữ liệu khách đặt hàng không bị mất khi tắt web, cần lưu ở đâu?","Database","",["Frontend","Database","Terminal"]]
         ],
-        content: "<p>Ôn nhanh trước khi đấu boss.</p><ul><li><b>Frontend</b> là phần nhìn thấy, <b>Backend</b> xử lý phía sau, <b>API</b> nối hai bên, <b>Database</b> cất dữ liệu lâu dài.</li><li><b>Terminal</b> để gõ lệnh, <b>localhost</b> để chạy thử trên máy.</li><li><b>Repo</b> giữ dự án và lịch sử, <b>GitHub</b> giữ bản trên mạng.</li><li><b>Bug</b>: làm lại, tìm nguyên nhân, sửa, thử lại.</li></ul>"
+        content: "<p>Ôn nhanh trước khi đấu boss.</p><ul><li><b>Frontend</b> là phần nhìn thấy, <b>Backend</b> xử lý phía sau, <b>API</b> nối hai bên, <b>Database</b> cất dữ liệu lâu dài.</li><li><b>Terminal</b> để gõ lệnh, <b>localhost</b> để chạy thử trên máy.</li><li><b>Repo</b> giữ dự án và lịch sử, <b>GitHub</b> giữ bản trên mạng.</li><li><b>Bug</b>: làm lại, tìm nguyên nhân, sửa, thử lại.</li></ul><h2>Bài tập PowerShell</h2><p>Bấm một dòng lệnh để trả lời. Đây là lệnh giả của trò chơi.</p><div id=\"scene\" class=\"c2\"></div>"
       },
       {
         id: "boss-1",
@@ -147,6 +153,20 @@ const COURSE_DATA = {
 // Chương 2: lời thoại trò chơi và phần giải thích
 // Mỗi lượt: [lời nhắn, các lựa chọn, vị trí đúng, lời khi sai]
 const C2_CHAT={
+c1repo:['Bạn vừa sửa xong trang web, giờ cần lưu mốc và đưa lên GitHub.',[
+['Xem file nào vừa thay đổi?',['git push','git status'],1,'git push là đẩy lên mạng rồi, phải xem trước chứ.'],
+['Chọn tất cả file để chuẩn bị lưu?',['git add .','git delete'],0,'git delete không dùng để lưu file.'],
+['Lưu một mốc trên máy kèm ghi chú?',['git commit -m "sua trang chu"','git status'],0,'git status chỉ để xem thôi.'],
+['Đẩy mốc đã lưu lên GitHub?',['git add .','git push'],1,'Cần git push để gửi bản mới lên GitHub.']],'Tuyệt! Đủ 4 bước: status → add → commit → push.'],
+c1bug:['Trang web vừa gặp bug: bấm nút Lưu nhưng không thấy thay đổi.',[
+['Việc đầu tiên cần làm?',['Xoá toàn bộ code','Làm lại thao tác để thấy lỗi'],1,'Đừng xoá hết! Hãy tái hiện lỗi trước đã.'],
+['Báo lỗi thế nào cho AI dễ hiểu?',['App hỏng rồi','Bấm Lưu, mong thấy Đã lưu, nhưng trang đứng im'],1,'Nói đủ 3 ý: làm gì, mong gì, thực tế thấy gì.'],
+['AI sửa xong rồi, bạn làm gì tiếp?',['Thử lại đúng thao tác cũ','Đóng máy đi ngủ'],0,'Phải kiểm tra lại đúng chỗ vừa lỗi mới chắc chắn.']],'Chuẩn quy trình xử lý Bug!'],
+c1review:['Kiểm tra nhanh toàn bộ kiến thức Chương 1 trước khi gặp Boss.',[
+['Nút bấm bị lệch màu, sửa ở đâu?',['Frontend','Database'],0,'Màu sắc và giao diện thuộc Frontend.'],
+['Muốn lưu đơn hàng để hôm sau mở lại vẫn còn?',['Localhost','Database'],1,'Database giúp lưu dữ liệu lâu dài.'],
+['Muốn chạy thử trang web ngay trên máy?',['npx serve . -l 3000','git commit'],0,'npx serve mở máy chủ localhost để chạy thử.'],
+['Làm xong một tính năng, muốn lưu mốc an toàn?',['git commit','Ctrl+C'],0,'Ctrl+C chỉ để tắt máy chủ đang chạy.']],'Sẵn sàng! Bạn đã nắm chắc nền tảng Chương 1.'],
 order:['Anh muốn ăn gì? Em là bếp AI, anh ghi phiếu giúp em.',[
 ['Làm món gì?',['Cho món gì ngon','1 tô phở bò'],1,'Em đoán là lẩu ốc nhé? Anh nói rõ món đi.'],
 ['Chi tiết thế nào?',['Chín, không hành','Sao cũng được'],0,'Sao cũng được thì em bỏ nhiều hành đấy.'],

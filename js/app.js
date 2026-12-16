@@ -87,6 +87,25 @@ document.addEventListener("DOMContentLoaded", () => {
     progressContainerEl.setAttribute("aria-valuemax", totalItems.toString());
   }
 
+  // Hiện màn chúc mừng khi hoàn thành toàn bộ khóa học
+  if (totalItems > 0 && completedCount === totalItems) {
+    const progressCard = document.querySelector(".progress-card");
+    if (progressCard) {
+      const banner = document.createElement("section");
+      banner.className = "course-complete-banner";
+      banner.setAttribute("aria-label", "Chúc mừng hoàn thành khóa học");
+      banner.innerHTML = `
+        <h2>🎉 Chúc mừng! Bạn đã hoàn thành cả 6 chương</h2>
+        <p>Bạn đã vượt qua toàn bộ ${totalItems} bài học và thử thách Boss. Giờ bạn đã có đủ nền tảng để tự tin làm việc cùng AI và xây dựng ứng dụng đầu tiên.</p>
+        <div class="home-actions">
+          <a class="btn-next" href="glossary.html">Tra cứu Từ điển thuật ngữ</a>
+          <a class="btn-back" href="scene.html">Xem lại Nhà hàng thuật ngữ</a>
+        </div>
+      `;
+      progressCard.after(banner);
+    }
+  }
+
   // 3. Render danh sách các mục bài học
   const itemListEl = document.getElementById("item-list");
   if (!itemListEl) return;

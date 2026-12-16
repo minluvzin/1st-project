@@ -17,15 +17,13 @@ Làm tuần tự. Mỗi task là một lát nhỏ chạy được. Làm phần g
 Chương 7 (AI thật) đã bỏ; mục 4, 5, 6 ở trên tạm hoãn. Việc đã duyệt ngày 15/12: 17 đến 21 (bỏ chế độ ôn tập).
 
 - [x] 12. Chương 4: Đưa app lên mạng.
-- [ ] 13. Cho 1–2 người chưa biết code chơi thử, sửa chỗ họ kẹt.
 - [x] 14. Chương 5: Khi app bị lỗi.
 - [x] 15. Chương 6: Tự làm app đầu tiên.
 
-- [ ] 17. Deploy lên GitHub Pages (chủ dự án làm theo hướng dẫn), rồi làm mục 13.
 - [x] 18. Dọn file thừa ở gốc dự án (xoá từng file sau khi chủ dự án duyệt danh sách). Không xoá scene.html: trang chủ đang trỏ tới nó.
-- [ ] 19. Làm lại Chương 1 Bài 3, 4, 5 theo kiểu PowerShell pixel (giữ mã bài bai-3, bai-4, bai-5).
-- [ ] 20. Trang Từ điển thuật ngữ (gom thuật ngữ Chương 1–6, mỗi từ một câu).
-- [ ] 21. Màn hoàn thành khoá khi xong cả 6 chương.
+- [x] 19. Làm lại Chương 1 Bài 3, 4, 5 theo kiểu PowerShell pixel (giữ mã bài bai-3, bai-4, bai-5).
+- [x] 20. Trang Từ điển thuật ngữ (gom thuật ngữ Chương 1–6, mỗi từ một câu).
+- [x] 21. Màn hoàn thành khoá khi xong cả 6 chương.
 - [x] 22. Sửa lỗi bố cục scene.html (CSS :last-child).
 
 ### Mẫu và cách làm Chương 4–6
